@@ -20,6 +20,14 @@ dist/
 SANITIZE_REPORT.txt
 SANITIZE_DIFF.txt
 
+# Client folders (user-generated at runtime — never commit client data)
+*/clients/
+
+# Runtime data that may reference clients (any plugin)
+**/data/recordings/
+**/data/feedback-log.jsonl
+**/data/leads.json
+
 # Sales plugin runtime data
 sales-plugin/data/leads.json
 sales-plugin/data/pending-drafts.json
@@ -28,6 +36,14 @@ sales-plugin/data/send-log.jsonl
 sales-plugin/data/pipeline-kanban.html
 sales-plugin/data/recordings/
 sales-plugin/data/.reclassify-cache/
+sales-plugin/templates/proposal.html
+sales-plugin/templates/proposal.pdf
+sales-plugin/templates/v*-proposal.html
+sales-plugin/templates/v*-proposal.pdf
+
+# Audit plugin runtime data (all client data is user-generated at runtime)
+audit-plugin/data/feedback-log.jsonl
+audit-plugin/clients/
 
 # Content plugin runtime data
 content-plugin/data/draft-queue/

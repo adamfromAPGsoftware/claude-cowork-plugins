@@ -1,0 +1,43 @@
+{
+  "module-code": "apg",
+  "persona": "Pre-conversion Closing Agent — generate proposals, discovery pages, and follow-up emails from local client folders. No pipeline or Google Sheet dependency.",
+  "has-memory": false,
+  "capabilities": [
+    {
+      "name": "sync-client",
+      "menu-code": "SC",
+      "description": "Fetch Fathom transcripts and Gmail emails for a client slug into the local client folder.",
+      "prompt": "sync-client.md"
+    },
+    {
+      "name": "client-overview",
+      "menu-code": "CO",
+      "description": "Scan a client folder, report what exists (transcripts, proposals, close pages), and identify the next logical step.",
+      "prompt": "client-overview.md"
+    },
+    {
+      "name": "generate-proposal",
+      "menu-code": "GP",
+      "description": "Post-discovery: 4-pass transcript extraction, generate branded versioned PDF proposal with social proof, and draft the send email. All in one step.",
+      "prompt": "generate-proposal.md"
+    },
+    {
+      "name": "generate-doc-proposal",
+      "menu-code": "GD",
+      "description": "Generate a Google Doc proposal with an eSignature-ready signature block. Requires proposal-spec.json from [GP]. Doc lands in Adam's Drive — no auto-sharing or sending.",
+      "prompt": "generate-doc-proposal.md"
+    },
+    {
+      "name": "follow-up-email",
+      "menu-code": "FE",
+      "description": "Draft a contextual follow-up email based on whatever exists in the client folder — post-discovery, post-proposal, or post-meeting.",
+      "prompt": "follow-up-email.md"
+    },
+    {
+      "name": "save-memory",
+      "menu-code": "SM",
+      "description": "Save current session context to memory.",
+      "prompt": "save-memory.md"
+    }
+  ]
+}

@@ -4,14 +4,19 @@
     "name": "Cowork Plugins"
   },
   "metadata": {
-    "description": "Production-grade Claude Code plugins — sales pipeline, content creation, marketing campaigns, video production, and project management",
-    "version": "2.2.0"
+    "description": "Production-grade Claude Code plugins — sales pipeline, business audit, content creation, marketing campaigns, video production, and project management",
+    "version": "2.3.0"
   },
   "plugins": [
     {
       "name": "sales",
       "source": "./sales-plugin",
-      "description": "Sales pipeline — sync leads from Gmail/Twilio/Fathom, classify, draft follow-ups, Kanban UI, click-to-call"
+      "description": "Sales pipeline — classify CRM leads, draft personalised outreach, closer proposals, and lead nurture sequences"
+    },
+    {
+      "name": "audit",
+      "source": "./audit-plugin",
+      "description": "Business process audit — map workflows, quantify waste, research improvements, and generate process maps, findings, waste analysis, and clickable prototypes"
     },
     {
       "name": "content",

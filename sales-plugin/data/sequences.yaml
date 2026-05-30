@@ -1,0 +1,1019 @@
+# Nurture sequences for the Operational Audit offer.
+# Single source of truth for all cadence, word caps, and drafting instructions.
+# Edit this file directly — no other file holds cadence config.
+# The UI (Playbooks tab) renders this read-only.
+
+defaults:
+  send_time: "08:47"
+  timezone: "Australia/Brisbane"
+  # Contacts silent for longer than this many days MUST NOT receive an email
+  # that references the previous conversation/call content by name.
+  # Drafts for leads past this threshold should open with context, not continuation.
+  reactivation_threshold_days: 14
+  # HOT path auto-demotes to WARM if unpaid after this many days
+  hot_demote_days: 3
+
+
+# ── Pre-discovery ──────────────────────────────────────────────────────────────
+# Steps are anchored on discovery_call_date (not a fixed day offset).
+# Scheduler fires steps in priority order: P3 > P2a > P2.
+# P1 removed — booking confirmation is handled by Calendly.
+
+pre_discovery:
+
+  - step: P2
+    trigger: "3 days before call (only if 5+ days runway at time of booking)"
+    days_before: 3
+    min_runway_days: 5
+    max_words: 100
+    email_name: "One More Thing"
+    purpose: "Re-engage long-runway leads — build familiarity with Adam before the call"
+    why_now: "Mid-week before the call is the optimal watch-a-video window — timing when they're evaluating"
+    skeleton: |
+      ## Purpose
+      Re-engage long-runway leads who booked a week or more out. Build familiarity with Adam before
+      the call — reduce the "who is this again?" cold open. Reference the call, share one useful
+      asset, and prime them to arrive curious rather than blank.
+
+      ## Subject line
+      a couple of things before {discovery_call_date}
+
+      ## Body skeleton
+      Hey {first_name},
+
+      Looking forward to the call on {discovery_call_date}.
+
+      Thought I'd send this through beforehand — {intro_video_url}
+
+      It's a 3-minute overview of how we approach the audit. Gives you a feel for what we'll cover.
+
+      The one question worth thinking about: which process in your business costs the most time per
+      week? Even a rough answer is all we need.
+
+      Thanks,
+      {consultant_name}
+      {company}
+
+      ## Voice anchors
+      - Subject: specific date reference, not "following up" — sounds like a colleague, not a salesperson
+      - "A couple of things" — casual, low-stakes opener
+      - Intro video framed as a "feel for what we'll cover" — practical, not promotional
+      - Prep question is one only — specific enough to spark thinking, open enough to not overwhelm
+      - No mention of price, guarantee, or outcomes
+
+  - step: P2a
+    trigger: "7 days before call (only if 14+ days runway at time of booking)"
+    days_before: 7
+    min_runway_days: 14
+    max_words: 120
+    email_name: "Industry Story"
+    purpose: "Long-runway case study — re-anchor the opportunity with a relevant industry result"
+    why_now: "Long runway leads go cold without social proof — a relevant story re-anchors the opportunity"
+    skeleton: |
+      ## Purpose
+      Long-runway leads (14+ days between booking and call) go cold. This email re-anchors the
+      opportunity with a relevant industry case study. Goal: keep the problem top of mind without
+      any pitch.
+
+      ## Industry matching
+      Load ${CLAUDE_PLUGIN_ROOT}/context/brand/social-proof.yaml and pick the entry whose industry tag best matches the
+      lead's company sector. If no close match, use the entry with the most broadly applicable result.
+
+      ## Subject line
+      what a {case_study_industry} business found when we mapped their ops
+
+      ## Body skeleton
+      Hey {first_name},
+
+      Before we chat on {discovery_call_date}, thought this might be relevant.
+
+      We recently worked with {case_study_company} — similar size to yours. When we mapped their
+      operations, we found {case_study_result}. Most of it was invisible until we put numbers on it.
+
+      That's exactly what we'll do on the call — no prep needed on your end, just show up with
+      your team in mind.
+
+      {case_study_url}
+
+      Thanks,
+      {consultant_name}
+      {company}
+
+      ## Voice anchors
+      - Subject: specific industry + outcome framing — makes it feel relevant before they open it
+      - "Similar size to yours" — anchors the case study to their context
+      - "Invisible until we put numbers on it" — foreshadows the call's value without pitching
+      - "No prep needed" — removes friction for long-runway leads
+      - Case study URL is optional — only include if it leads to something credible (video, page)
+      - No guarantee mention, no price, no CTA beyond the URL
+
+  - step: P3
+    trigger: "24 hours before call"
+    days_before: 1
+    max_words: 60
+    email_name: "Tomorrow — Quick Prep"
+    purpose: "Night-before logistics reminder — reduce no-shows"
+    why_now: "24h before is when no-show risk peaks — a personal, low-friction reminder cuts it significantly"
+    skeleton: |
+      ## Purpose
+      No-show risk peaks in the 24 hours before the call. Ultra-short — confirms the time, gives the
+      link, asks one sharp question. Arrival intent + mental preparation in 60 words.
+
+      ## Subject line
+      tomorrow at {discovery_call_time}
+
+      ## Body skeleton
+      Hey {first_name},
+
+      Looking forward to our chat tomorrow.
+
+      {video_call_link}
+
+      One thing to think about before we start: if you had to pick the single process in your
+      business that wastes the most time per week, what would it be?
+
+      That's usually where we find the most.
+
+      Thanks,
+      {consultant_name}
+      {company}
+
+      ## Voice anchors
+      - Subject: just the time — no fluff, reads like a calendar reminder
+      - No recap of what the call is — they know, and repeating it adds friction
+      - The prep question is the only CTA — useful for the call, signals Adam's approach
+      - "That's usually where we find the most" — one sentence of credibility, no pitch
+      - 60 words max — if it needs to be longer, it's been rewritten incorrectly
+      - No guarantee, no price, no ask to reschedule unless genuinely needed
+      - No research needed for P3 — logistics only
+
+
+# ── Post-discovery ─────────────────────────────────────────────────────────────
+# Keyed by canonical label. Aliases map compound classifier labels to the same sequence.
+# Steps are anchored on the first outbound email after the discovery meeting (or the meeting itself).
+# IMPORTANT: For any lead where days_since_last_contact > reactivation_threshold_days (14),
+# the draft MUST NOT reference specific content from the previous call or conversation.
+# Use context-setting, not continuation — they may not remember the details.
+
+post_discovery:
+
+  HOT:
+    aliases: [HOT_VERBAL_YES]
+    label: "Verbal Yes"
+    steps:
+      - day: 0
+        max_words: 100
+        email_name: "Payment Link"
+        purpose: "Same-day confirmation — verbal yes given on call. Don't re-sell, just make it easy to pay."
+        why_now: "Recency is highest right after the call — strike while the commitment is fresh"
+        skeleton: |
+          ## Purpose
+          Verbal yes on the call. Prospect is ready to proceed — don't re-sell, just make it
+          easy to pay. Use their own words from the call to confirm the commitment.
+
+          ## Subject line
+          {company_name} — audit payment link
+
+          ## Body skeleton
+          Hey {first_name},
+
+          {1 sentence confirming their commitment using their words — e.g. "You said you were keen
+          to get started, so here's the link."}
+
+          {payment_link}
+
+          Audit starts the day payment lands. I'll send through the onboarding questionnaire same day.
+
+          Thanks,
+          {consultant_name}
+          {company}
+
+          ## Voice anchors
+          - Confident, not pushy — they already said yes
+          - No re-pitching the audit or guarantee — they know
+          - No "I hope this finds you well" or equivalent
+          - "same day" not "immediately" — feels natural
+          - Needs a real payment link — flag [needs_payment_link] in review if none available
+
+      - day: 1
+        max_words: 80
+        email_name: "Payment Reminder"
+        purpose: "Next-day nudge if still unpaid"
+        why_now: "24 hours is the natural follow-up window before the commitment fades"
+        skeleton: |
+          ## Subject line
+          Re: {company_name} — audit payment link
+
+          ## Body skeleton
+          Hey {first_name},
+
+          Just checking the link came through okay — {payment_link}
+
+          Let me know if you hit any issues.
+
+          Thanks,
+          {consultant_name}
+
+          ## Voice anchors
+          - No re-pitch — just a logistics check
+          - Reply tone: helpful, not chasing
+
+      - day: 2
+        max_words: 80
+        email_name: "Last Nudge"
+        purpose: "Final payment nudge before auto-demotion to WARM"
+        why_now: "Day 3 auto-demotes to WARM — this is the last HOT-path touchpoint"
+        skeleton: |
+          ## Subject line
+          Re: {company_name} — last nudge on the audit link
+
+          ## Body skeleton
+          Hey {first_name},
+
+          Still got you a spot this week — {payment_link}
+
+          If timing has shifted, no worries — just let me know and I'll hold it for you.
+
+          Thanks,
+          {consultant_name}
+
+          ## Voice anchors
+          - "Still got you a spot" — creates mild urgency without pressure
+          - Optional out ("if timing has shifted") — shows understanding, not desperation
+          - Short — 3 sentences max
+
+
+  WARM:
+    aliases: [WARM_FOLLOWUP_ASKED]
+    label: "Follow-Up Asked"
+    steps:
+      - day: 0
+        max_words: 150
+        email_name: "Pain Recap"
+        purpose: "Prove you listened, surface the waste number, give something concrete to review"
+        why_now: "Recency is highest right after the call — strike while the pain is fresh"
+        skeleton: |
+          ## Purpose
+          Interested but uncommitted. They want more info, will think about it, or need to loop
+          others in. Day-0 job: prove you listened, surface the waste number, give them something
+          concrete to review.
+
+          ## Subject line
+          {company_name} — here's what we found
+
+          ## Body skeleton
+          Hey {first_name},
+
+          {1 sentence referencing something specific they said — their exact words or a process they
+          described. Not the call itself. Not "it was great to chat."}
+
+          At roughly {waste_hrs_per_week} hrs/week across {waste_headcount} staff, that's around
+          ${waste_monthly_aud}/month in {waste_type} — and that's before we look at {another_stage}.
+
+          Short breakdown here:
+          {close_page_url}
+
+          {guarantee_line}
+
+          Thanks,
+          {consultant_name}
+          {company}
+
+          ## Voice anchors
+          - Subject line: reference their company or a specific finding — never "Following up on our call"
+          - First sentence: prove you were listening, not that you're organised
+          - Waste number: always their specific numbers, never a range or a benchmark
+          - "Short breakdown" not "I've put together a comprehensive document"
+          - Guarantee on its own line — low pressure, just stating the facts
+
+      - day: 1
+        max_words: 150
+        email_name: "Case Study"
+        purpose: "Industry-matched social proof — reduce perceived risk with a concrete result"
+        why_now: "Social proof lands best once the initial excitement has settled"
+        skeleton: |
+          ## Purpose
+          Load industry-matched case study from ${CLAUDE_PLUGIN_ROOT}/context/brand/social-proof.yaml → industry_match.
+
+          ## Subject line
+          {company_name} — a {industry} business similar to yours
+
+          ## Body skeleton
+          Hey {first_name},
+
+          {1 sentence on their waste figure from Day 0.}
+
+          {1-2 sentences on the matched case study — specific result, their industry, one quote if
+          available.}
+
+          Worth a look: {case_study_video_url or close_page_url}
+
+          Thanks,
+          {consultant_name}
+
+          ## Voice anchors
+          - Case study must be specific (company type, outcome, timeframe) — never vague
+          - Tie the result to their exact pain point from the call
+
+      - day: 3
+        max_words: 150
+        email_name: "Hidden Cost"
+        purpose: "Expand the problem — surface the downstream costs they didn't quantify on the call"
+        why_now: "Expanding the problem creates urgency without pressure"
+        skeleton: |
+          ## Purpose
+          Surface the hidden costs they didn't quantify on the call. Reference a second process
+          area or downstream consequence of the waste they described.
+
+          ## Subject line
+          {company_name} — the part we didn't get to
+
+          ## Body skeleton
+          Hey {first_name},
+
+          We covered {main_waste_area} on the call. There's usually a second layer that doesn't
+          show up in the initial numbers — {downstream_consequence or second_process_area}.
+
+          Rough estimate: {additional_monthly_cost if calculable}.
+
+          {close_page_url}
+
+          Thanks,
+          {consultant_name}
+
+          ## Voice anchors
+          - Lead with what they already agreed on, then reveal the extension
+          - If no second area is known, pivot to a relevant industry pattern instead
+          - Don't repeat the Day-0 waste figure verbatim — progress the argument
+
+      - day: 7
+        max_words: 120
+        email_name: "Guarantee"
+        purpose: "Reinforce the guarantee — remove risk friction before the sequence winds down"
+        why_now: "Risk-reversal closes the gap between interest and commitment"
+        skeleton: |
+          ## Purpose
+          Risk-reversal email. The guarantee removes the final barrier for warm leads who are
+          interested but haven't committed. Frame it as a statement of fact, not a pitch.
+
+          ## Subject line
+          {company_name} — one more thing
+
+          ## Body skeleton
+          Hey {first_name},
+
+          Wanted to mention — if we don't find at least $5,000/month in operational savings during
+          the audit, you pay nothing. And you keep everything we find.
+
+          {close_page_url}
+
+          Thanks,
+          {consultant_name}
+
+          ## Voice anchors
+          - Guarantee on its own line, brief
+          - No re-pitch of the audit process
+          - One CTA only
+
+      - day: 14
+        max_words: 80
+        email_name: "Parking Lot"
+        purpose: "Respectful sequence close — leave the door open without pressure"
+        why_now: "A respectful exit creates finality — silence now has a cost"
+        skeleton: |
+          ## Purpose
+          Final email in the WARM sequence. Respectfully park the conversation. Short, no pressure.
+
+          ## Subject line
+          {company_name} — parking this for now
+
+          ## Body skeleton
+          Hey {first_name},
+
+          I'll park this for now — I don't want to keep popping up if the timing isn't right.
+
+          If {their_pain_point_or_goal} moves up the priority list, just reply and we'll pick it
+          up from here.
+
+          Thanks,
+          {consultant_name}
+
+          ## Voice anchors
+          - No link, no guarantee — just a clean exit
+          - "Parking this" not "breaking up" — WARM leads may re-engage in weeks, not months
+          - One short question or open door — loss aversion without guilt
+
+
+  OBJECTION:
+    aliases: [OBJECTION_RAISED]
+    label: "Objection Raised"
+    steps:
+      - day: 0
+        max_words: 150
+        email_name: "Pain + AAA Response"
+        purpose: "Acknowledge the objection directly, associate it with someone who proceeded, ask one question that moves them forward"
+        why_now: "Objections addressed immediately have 3x higher resolution rate — delay signals uncertainty"
+        skeleton: |
+          ## Purpose
+          They have a specific concern. Day-0 job: acknowledge it directly (don't sidestep),
+          associate it with someone who had the same concern and proceeded, ask one question that
+          moves them forward. Then give them the close page.
+
+          IMPORTANT: Read call_outcome.primary_objection first. Use the matching AAA insert below.
+
+          ## Skeleton wrapper
+          Subject: {company_name} — on your question about {objection_topic}
+
+          Hey {first_name},
+
+          {1 sentence on their waste figure from the call.}
+
+          {AAA_INSERT for primary_objection — see below}
+
+          I've got the full breakdown here if it helps:
+          {close_page_url}
+
+          Thanks,
+          {consultant_name}
+          {company}
+
+          ## AAA Inserts by primary_objection
+
+          ### price
+          I get it — $[X] is a real investment before you've seen the output. Most businesses we've
+          worked with said the same thing before we ran the numbers. The audit itself is credited
+          100% toward the build if you proceed, and if we don't find $5K/month in savings, you pay
+          nothing — so you're not taking the risk, we are. What would make it feel like a clear yes
+          — is it about seeing the numbers first, or something else?
+
+          ### timing
+          Timing pressure is real. Most businesses that delay usually aren't doing it because they
+          don't want to fix the problem — they're just too busy to stop and fix it, which is kind
+          of the whole problem. The audit only needs about 3–4 hours of your team's time over 2–4
+          weeks — we do the heavy lifting. What would need to shift for this to be the right time?
+
+          ### internal_buy_in
+          Makes total sense — you shouldn't commit to this without the right people across it. Most
+          of our engagements start with a decision-maker conversation exactly like the one we just
+          had. I can put together a one-page summary with the waste numbers and the guarantee
+          framing that you could forward on. Would that help move things along, or would it be worth
+          getting them on a quick call together?
+
+          ### competitor
+          Good instinct to compare. The thing with most consultants in this space is they'll scope
+          the build without doing the audit first — which means you end up with a $50K proposal
+          based on assumptions, not your actual numbers. We quantify the waste before any build
+          conversation, and you keep all the deliverables regardless. Is the comparison mainly on
+          price, approach, or something specific they offered?
+
+          ### team_resistance
+          Change fatigue is probably the most common thing we hear. The businesses that have
+          struggled with tool rollouts usually hit the same wall — new tool, same manual habits
+          underneath. What we do with mid-tier plugins specifically is connect Claude to the tools
+          your team already uses, so they don't have to change tools — they just stop doing the
+          tedious bits. What did the previous attempts look like — was it the tool itself or
+          adoption that broke down?
+
+          ### diy
+          Honestly, you might be right — some businesses have the internal bandwidth to map and fix
+          their own operations. The ones that get the most value from the audit are usually too busy
+          to take a step back and see the full picture objectively, which is what we bring. Our
+          clients in similar positions usually find the audit surfaces $20–50K/year in waste they
+          weren't tracking. Is the concern more about time to do it yourselves, or confidence in
+          what you'd find?
+
+      - day: 2
+        max_words: 150
+        email_name: "Proof"
+        purpose: "Case study that directly counters their specific objection"
+        why_now: "Proof lands best mid-sequence once the initial response has been processed"
+        skeleton: |
+          ## Purpose
+          Load relevant case study or testimonial that directly counters their specific objection.
+          For a price objection → use a budget-focused testimonial. For a timing objection → use a
+          speed-focused case study. Match the case study to their objection type from call_outcome.
+
+          ## Subject line
+          Re: {company_name}
+
+          ## Body skeleton
+          Hey {first_name},
+
+          {1 line back to their concern from Day 0.}
+
+          {1–2 sentences — case study result that directly counters their specific objection.
+          Name the person/company. Use real numbers from ${CLAUDE_PLUGIN_ROOT}/context/brand/social-proof.yaml.}
+
+          {case_study_video_url or testimonial URL}
+
+          Thanks,
+          {consultant_name}
+
+          ## Voice anchors
+          - The proof must be specific to their objection — not generic social proof
+          - Name the company or person (with permission implied by the case study being published)
+
+      - day: 5
+        max_words: 120
+        email_name: "Alt Framing"
+        purpose: "Reframe the objection from a different angle — don't repeat the Day-0 argument"
+        why_now: "A second angle at Day 5 shifts decision-mode from emotional to rational"
+        skeleton: |
+          ## Purpose
+          Offer an alternative framing that sidesteps the original objection rather than reinforcing
+          it. E.g., for price objections, shift to ROI framing rather than cost justification.
+
+          ## Subject line
+          {company_name} — different way of looking at it
+
+          ## Body skeleton
+          Hey {first_name},
+
+          {1-2 sentences on a new angle — not the same argument as Day 0, not the same proof as
+          Day 2. Example: if price is the objection, calculate the cost of NOT doing the audit.}
+
+          {close_page_url}
+
+          Thanks,
+          {consultant_name}
+
+      - day: 7
+        max_words: 120
+        email_name: "Guarantee"
+        purpose: "Risk-reversal — guarantee is the final barrier for objection leads"
+        why_now: "After 3 touches, commitment anxiety is the remaining blocker — guarantee addresses it directly"
+        skeleton: |
+          ## Body skeleton
+          Hey {first_name},
+
+          One thing I want to make sure is clear: if we don't find at least $5,000/month in
+          operational savings during the audit, you pay nothing. And you keep everything we find.
+
+          {close_page_url}
+
+          Thanks,
+          {consultant_name}
+
+      - day: 14
+        max_words: 80
+        email_name: "Parking Lot"
+        purpose: "Respectful sequence close"
+        why_now: "A respectful exit creates finality"
+        skeleton: |
+          ## Body skeleton
+          Hey {first_name},
+
+          I'll park this one — I don't want to keep turning up in your inbox if the timing isn't right.
+
+          If {objection_topic} resolves itself and you want to revisit, just reply.
+
+          Thanks,
+          {consultant_name}
+
+
+  COOL:
+    aliases: [COOL_NOT_READY]
+    label: "Not Ready"
+    steps:
+      - day: 0
+        max_words: 120
+        email_name: "Soft Recap"
+        purpose: "Leave a credible impression, drop the close page without pressure, let the numbers do the work"
+        why_now: "Recency is highest right after the call — even a soft email establishes presence"
+        skeleton: |
+          ## Purpose
+          Non-committal, low-energy call. They weren't fully engaged or didn't articulate specific
+          pain. Day-0 job: leave a credible impression, drop the close page without pressure, and
+          let the numbers do the work over time. Don't chase — stay visible.
+
+          NOTE: If top_waste_item.confidence is LOW, do not fabricate a specific dollar figure.
+          Use a softer observation: "We heard a few things about [process area] that are worth
+          looking at." If no waste data at all, skip the waste sentence and make it a warm,
+          low-pressure check-in with one link.
+
+          ## Subject line
+          {company_name} — quick summary from our chat
+
+          ## Body skeleton
+          Hey {first_name},
+
+          {1 sentence referencing something specific they said — even a vague one. "You mentioned
+          the team spends time chasing up [X]" is better than nothing.}
+
+          {1 sentence gentle observation about cost — frame as "worth knowing" not urgent.}
+
+          {close_page_url — only if available}
+
+          No rush on any of this — happy to pick it up whenever it suits.
+
+          Thanks,
+          {consultant_name}
+          {company}
+
+          ## Voice anchors
+          - "No rush" — means it
+          - No guarantee pitch at this stage — save it for Day 14
+          - No waste calculation in detail — keep it high level, not overwhelming
+          - CTA is optional — if close page isn't deployed yet, omit and it's still a valid email
+
+      - day: 7
+        max_words: 120
+        email_name: "Case Study"
+        purpose: "Light touch — one observation, one case study link if it matches their industry"
+        why_now: "A week gives them space — reappearing with value rather than a follow-up"
+        skeleton: |
+          ## Body skeleton
+          Hey {first_name},
+
+          {1-2 sentences on a case study result that matches their industry or company size. No
+          urgency — just sharing something relevant.}
+
+          {close_page_url or case_study_url}
+
+          Thanks,
+          {consultant_name}
+
+          ## Voice anchors
+          - No urgency, no pressure
+          - Case study framed as "thought you might find this relevant" not "here's why you should buy"
+
+      - day: 14
+        max_words: 100
+        email_name: "Gentle Check-In"
+        purpose: "Introduce the guarantee naturally — plant the risk-reversal seed"
+        why_now: "Two weeks gives enough space that the guarantee feels informational, not pushy"
+        skeleton: |
+          ## Body skeleton
+          Hey {first_name},
+
+          Just wanted to make sure you knew — if we don't find at least $5,000/month in operational
+          savings in the audit, you pay nothing and keep everything we find.
+
+          Happy to pick this up whenever suits.
+
+          {close_page_url}
+
+          Thanks,
+          {consultant_name}
+
+          ## Voice anchors
+          - Guarantee stated as fact, not a pitch
+          - No "just following up" — that phrase is banned
+
+      - day: 21
+        max_words: 80
+        email_name: "Parking Lot"
+        purpose: "Respectful sequence close"
+        why_now: "A clean exit is better than indefinite silence"
+        skeleton: |
+          ## Body skeleton
+          Hey {first_name},
+
+          I'll stop reaching out — I don't want to clog your inbox if the timing isn't right.
+
+          If {their_situation} changes, happy to pick it up. Just reply and we'll go from there.
+
+          Thanks,
+          {consultant_name}
+
+          ## Voice anchors
+          - No link, no guarantee
+          - "I'll stop reaching out" — not "breaking up" — COOL leads need a soft landing
+
+
+  DQ:
+    aliases: [DQ_NOT_A_FIT]
+    label: "Not a Fit"
+    no_nurture: true
+    note: |
+      No nurture sequence runs for DQ leads.
+      Actions:
+      1. Set nurture_state = "optout" in the lead sheet
+      2. Log disqualified_reason (e.g. "No decision-maker on call", "Price-shopping only")
+      3. Optionally send the polite decline below IF the prospect is expecting follow-up contact
+
+      Optional polite decline SMS (if they expect follow-up):
+      "Hey {first_name}, good chatting today. Based on where you're at I don't think we're the
+      right fit right now — but I'll keep an eye out if anything changes. Adam"
+
+      Optional email (if explicitly asked for info):
+      Subject: {company_name} — from our chat today
+      Hey {first_name},
+      Good talking today. Based on what you described I don't think we're the right fit at this
+      stage — [brief honest reason without being harsh].
+      If your situation changes or you want to revisit in future, happy to reconnect.
+      Thanks, {consultant_name}
+
+      NOTE: If DQ confidence < 0.75, reconsider labelling as COOL instead.
+
+
+  RE_WARM:
+    label: "Re-engage — Recent (7–21 days silent)"
+    reactivation: true
+    steps:
+      - day: 0
+        max_words: 100
+        email_name: "Quick Question"
+        purpose: "Open a door — not close a deal. Keep it short and warm. No pitch, no pressure."
+        why_now: "Recent silence (7-21 days) is recoverable — a light touch now avoids losing them to RE_COOL"
+        skeleton: |
+          ## Purpose
+          Lead went quiet recently after what seemed like a live opportunity. Keep it short and
+          warm — they haven't fully disengaged.
+
+          If previous_stage is pre-discovery (New/Booking/Discovery): lead never had a discovery
+          call — nudge them back to the Calendly link.
+          If previous_stage is post-discovery: reference the original call or finding.
+
+          IMPORTANT: Do not reference the specific content of a previous call or email by name.
+          Open with a neutral question, not "following up on what we discussed."
+
+          ## Subject line
+          Quick question, {first_name}
+
+          ## Body skeleton
+          Hey {first_name},
+
+          {1 sentence referencing the last meaningful thing you discussed — their pain point, a
+          process they mentioned, or if pre-discovery: that you were looking forward to their call.}
+
+          I noticed we haven't connected in a bit — has anything shifted on your end?
+
+          {If pre-discovery: "Still happy to run the call when timing suits — {calendly_url}"}
+          {If post-discovery: "{close_page_url} is still live if you want to revisit the numbers."}
+
+          Thanks,
+          Adam
+          APG Software
+
+          ## Voice anchors
+          - "has anything shifted?" not "just checking in"
+          - Short — 3 sentences body max
+          - Never mention the number of times you've followed up
+
+      - day: 5
+        max_words: 100
+        email_name: "New Angle"
+        purpose: "Lead with value — a client result, industry trend, or capability update tied to their situation"
+        why_now: "A new development is more compelling than a repeated check-in"
+        skeleton: |
+          ## Subject line
+          One thing that's changed since we spoke
+
+          ## Body skeleton
+          Hey {first_name},
+
+          {1 sentence on something new and relevant — a client result, industry trend, or capability
+          update — that ties back to their specific situation.}
+
+          Thought it was worth sharing given what you mentioned about {their_pain_point_or_goal}.
+
+          {If pre-discovery: "If you'd like to run through this on a call: {calendly_url}"}
+          {If post-discovery: "Worth a look: {close_page_url}"}
+
+          Thanks,
+          Adam
+
+          ## Voice anchors
+          - Lead with the new thing — not with "I wanted to reach out again"
+          - Tie it directly to their situation — not a generic update
+
+      - day: 10
+        max_words: 80
+        email_name: "Should I Close Your File?"
+        purpose: "Genuine break-up — loss aversion without guilt-tripping"
+        why_now: "A respectful exit at Day 10 creates finality — some leads reply just to avoid the close"
+        skeleton: |
+          ## Subject line
+          Should I close your file, {first_name}?
+
+          ## Body skeleton
+          Hey {first_name},
+
+          I've reached out a couple of times — I don't want to clog your inbox if the timing
+          isn't right.
+
+          If {their_goal_or_pain} is still on your radar, happy to pick up where we left off.
+          If not, no hard feelings — just say the word and I'll stop.
+
+          Thanks,
+          Adam
+
+          ## Voice anchors
+          - Never mention the exact number of times you've followed up
+          - "no hard feelings — just say the word" is the key phrase — permission to end
+
+
+  RE_COOL:
+    label: "Re-engage — Cold (22–60 days silent)"
+    reactivation: true
+    steps:
+      - day: 0
+        max_words: 100
+        email_name: "The Confused Check-In"
+        purpose: "Re-anchor the pain, not just check in — enough time has passed that they've likely deprioritised the problem"
+        why_now: "Cold leads respond to confusion/gap framing — it calls out the disconnect without aggression"
+        skeleton: |
+          ## Purpose
+          Lead has gone meaningfully cold. Enough time has passed that they've likely deprioritised
+          the problem. The job is to re-anchor the pain, not just check in.
+
+          IMPORTANT: Do NOT reference specific call content, quotes, or discussion topics by name.
+          They may not remember the details. Frame with context only: what they described as a
+          general problem, not specific words they said.
+
+          ## Subject line
+          Quick question about what we discussed
+
+          ## Body skeleton
+          Hey {first_name},
+
+          I'm a bit confused — when we {spoke/connected}, you mentioned {their_specific_pain_point
+          _in_general_terms, not verbatim quotes}. You agreed that {their_stated_consequence_or_risk
+          — framed generally}.
+
+          {If post-discovery: "We put together the numbers and it came to around ${waste_monthly_aud}/month."}
+          {If pre-discovery: "We were going to run through this on a call."}
+
+          Has something changed, or has it just slipped down the list?
+
+          Thanks,
+          Adam
+          APG Software
+
+          ## Voice anchors
+          - "I'm confused" triggers a response because it calls out the gap without aggression
+          - Their pain must be in their terms — but frame as "what you mentioned" not verbatim quotes
+          - Short — 3-4 sentences body max
+
+      - day: 7
+        max_words: 100
+        email_name: "Insight Trigger"
+        purpose: "New development relevant to their pain — give them a reason to re-engage beyond follow-up"
+        why_now: "A new trigger is more compelling than a repeated follow-up after this long"
+        skeleton: |
+          ## Subject line
+          {first_name}, one thing that changed since we spoke
+
+          ## Body skeleton
+          Hey {first_name},
+
+          {1-2 sentences on something genuinely new — a client result in a similar industry, an APG
+          capability update, or an industry signal relevant to their pain point. Tie it directly to
+          their situation.}
+
+          Given what you mentioned about {their_pain_point — general terms, not specific quotes},
+          thought this was worth passing on.
+
+          {close_page_url or calendly_url}
+
+          Thanks,
+          Adam
+
+      - day: 14
+        max_words: 80
+        email_name: "Social Proof"
+        purpose: "Specific case study matching their exact problem — real numbers, real company type"
+        why_now: "Social proof lands best at Day 14 for cold leads — re-anchors credibility"
+        skeleton: |
+          ## Subject line
+          How {similar_company_type} solved {their_exact_problem}
+
+          ## Body skeleton
+          Hey {first_name},
+
+          {2 sentences on a relevant client result — specific outcome, similar industry or company
+          size, timeframe. No vague claims. Use real numbers from ${CLAUDE_PLUGIN_ROOT}/context/brand/social-proof.yaml.}
+
+          Worth a look if {their_original_problem — general terms} is still on the table.
+
+          {close_page_url}
+
+          Thanks,
+          Adam
+
+          ## Voice anchors
+          - Specific company type, outcome, timeframe — never "a client like you"
+          - Subject lines are the two highest-performing for re-engagement — test variations
+
+      - day: 21
+        max_words: 60
+        email_name: "Break-Up"
+        purpose: "Clean final close-out — research shows break-up emails generate 30-40% of re-engagement replies"
+        why_now: "Finality creates loss aversion — this is the highest-reply email in the cold sequence"
+        skeleton: |
+          ## Subject line
+          Closing your file, {first_name}
+
+          ## Body skeleton
+          Hey {first_name},
+
+          I've reached out a few times and haven't heard back — so I'll assume the timing isn't
+          right and stop following up.
+
+          If {their_goal} becomes a priority down the track, I'm here. Reply any time.
+
+          Thanks for your time,
+          Adam
+          APG Software
+
+          ## Voice anchors
+          - "I'll assume the timing isn't right" — not "I haven't heard from you"
+          - Short and warm — no frustration in the tone
+          - "Reply any time" keeps the door open without conditions
+
+
+  RE_FROZEN:
+    label: "Re-engage — Frozen (60+ days silent)"
+    reactivation: true
+    steps:
+      - day: 0
+        max_words: 100
+        email_name: "Reconnect Hook"
+        purpose: "Treat it as a fresh start anchored on something new — not a continuation of a dead thread"
+        why_now: "After 60+ days, the relationship needs a complete reset — lead with news, not history"
+        skeleton: |
+          ## Purpose
+          Lead has been silent for 60+ days, or completed a prior sequence with no reply. Use wide
+          spacing, low pressure, and a final clean close-loop.
+
+          IMPORTANT: Do not reference that you've tried many times. Do not reference the specific
+          content of previous conversations. Treat it as a fresh start. "It's been a while" is
+          enough — don't elaborate on the history.
+
+          ## Subject line
+          {first_name} — circling back
+
+          ## Body skeleton
+          Hey {first_name},
+
+          It's been a while since we last spoke.
+
+          {1-2 sentences on what's new: a relevant client result, an industry development relevant
+          to their sector, or a new APG capability. Tie it to what you know about their situation
+          in general terms.}
+
+          {If original pain point is known: "Given that you were looking at [their pain point —
+          general terms], thought this was worth sharing."}
+          {If pre-discovery only: "Still happy to run a call if the timing suits better now:
+          {calendly_url}"}
+
+          Thanks,
+          Adam
+          APG Software
+
+          ## Voice anchors
+          - Start with a hook, not a reminder of prior contact — "It's been a while" is enough
+          - All three emails should feel like the first contact in a new cycle
+
+      - day: 14
+        max_words: 80
+        email_name: "Industry Update"
+        purpose: "Industry-level framing more compelling than personal follow-up after this long"
+        why_now: "Market signals create external urgency that personal follow-up can't"
+        skeleton: |
+          ## Subject line
+          What {their_industry} businesses are doing in 2026
+
+          ## Body skeleton
+          Hey {first_name},
+
+          {2 sentences on a trend, benchmark, or development specifically relevant to their industry
+          and the problem they had. Cite something real — a stat, a case study outcome, a tool
+          shift.}
+
+          Thought it was relevant given what we discussed.
+
+          Worth a chat? {calendly_url}
+
+          Thanks,
+          Adam
+
+          ## Research note
+          Search for recent industry news relevant to their sector before generating this email.
+          Use ${CLAUDE_PLUGIN_ROOT}/context/brand/social-proof.yaml for the closest matching case study.
+
+      - day: 30
+        max_words: 60
+        email_name: "Final Close-Loop"
+        purpose: "Soft final note — at 60d+ the relationship needs a soft landing, not a breakup"
+        why_now: "This is the last email — make it count with loss aversion and a clean door left open"
+        skeleton: |
+          ## Subject line
+          Final note, {first_name}
+
+          ## Body skeleton
+          Hey {first_name},
+
+          This will be my last email — I don't want to keep reaching out if the timing isn't right.
+
+          If {their_original_goal} ever becomes a priority, I'd love to pick up the conversation.
+          Just reply and we'll go from there.
+
+          Thanks for your time,
+          Adam
+          APG Software
+
+          ## Voice anchors
+          - "final note" not "breaking up" — at 60d+ the relationship needs a soft landing
+          - "I'd love to pick up the conversation" — genuine, not transactional

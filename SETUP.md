@@ -20,47 +20,75 @@ Fill in the values for the plugins you plan to use. Each section of `.env.exampl
 ## Sales Plugin
 
 ### Requirements
-- Google Cloud project with Sheets API and Gmail API enabled
+- A CRM exposed as an HTTP MCP server (single source of truth for leads + comms history)
+- Gmail MCP (for creating follow-up email drafts)
 - Twilio account (optional — SMS and click-to-call)
-- Fathom account (optional — meeting transcript sync)
+- Exa MCP (optional — nurture-playbook research)
 
 ### Setup
 
-**1. Google Sheets (service account)**
+**1. Configure `sales-plugin/config.yaml`**
 
-1. Go to [Google Cloud Console](https://console.cloud.google.com) → create or select a project
-2. Enable **Google Sheets API** and **Gmail API**
-3. Create a service account: IAM & Admin → Service Accounts → Create → download the JSON key
-4. Create an OAuth 2.0 client ID: APIs & Services → Credentials → Create (Desktop app)
-5. Create a new Google Sheet and share it with the service account email (Editor access)
+Set your `company` and `consultant` details, and the `data_source` driver (`crm`). The CRM
+MCP server is declared in `audit-plugin/.mcp.json` (`apg-crm`) — point its `url` at your own
+CRM's MCP endpoint. Leave all `paths` blank for monorepo auto-detection.
 
-Full walkthrough: [sales-plugin/scripts/sheets-auth-setup.md](sales-plugin/scripts/sheets-auth-setup.md)
+**2. Telephony (optional, for `/sales:call-lead`)**
 
-**2. Run setup wizard**
+In `config.yaml` → `telephony`, set `twiml_bridge_url` (a TwiML endpoint you host),
+`twilio_from` (your Twilio number), and `bridge_to` (your mobile). Twilio credentials go in
+`.env` (`TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`).
 
-Open this repo in Claude Code, then:
+**3. Social proof + brand**
+
+Replace the placeholder testimonials and case studies in
+`sales-plugin/context/brand/social-proof.yaml` with your own.
+
+**4. Use it**
+
+Open this repo in Claude Code, then run the pipeline agent or any command:
 
 ```
-/sales:setup
-```
-
-The wizard walks through: company identity, consultant profile, integrations, and first offer.
-
-**3. First sync**
-
-```
-/sales:sync
+/sales:classify     # classify active leads
+/sales:draft        # draft follow-ups due today
+/sales:send         # create Gmail drafts / send approved SMS
 ```
 
 Gmail OAuth triggers a browser consent window automatically on first run.
 
-**4. Launch the board**
+---
+
+## Audit Plugin
+
+### Requirements
+- A CRM exposed as an HTTP MCP server (meeting transcripts, emails, calls, project/task tracking)
+- A local directory for client folders (e.g. a Google Drive for Desktop mount, or any path)
+- Python 3.9+
+
+### Setup
+
+**1. Point the CRM MCP at your server**
+
+Edit `audit-plugin/.mcp.json` → `apg-crm.url` to your CRM's HTTP MCP endpoint. This server is
+shared with the sales plugin — declare it here only.
+
+**2. Configure client-folder location**
 
 ```
-/sales:launch
+/audit:0-setup
 ```
 
-Opens `http://localhost:8765`.
+Sets `paths.clients_dir` (where per-client folders live) interactively, and verifies CRM
+connectivity.
+
+**3. Run the pipeline**
+
+```
+/audit:run-pipeline   # extract → review process / findings / waste
+/audit:status         # see what's done and what's next
+```
+
+Deliverables are generated as self-contained HTML under `clients/{slug}/03-audit/deliverables/`.
 
 ---
 

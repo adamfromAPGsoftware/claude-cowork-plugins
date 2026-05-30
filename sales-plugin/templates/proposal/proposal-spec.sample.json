@@ -1,0 +1,58 @@
+{
+  "doc": {
+    "title": "Operational Audit Proposal",
+    "client": "Greenfield Landscapes",
+    "contact": "James Mitchell",
+    "date": "1 May 2026",
+    "opener": "James, you mentioned your quoting process takes three days and you're losing jobs to faster competitors. Here's how we can fix that."
+  },
+  "findings": [
+    {
+      "tag": "Quoting",
+      "title": "Three-day quoting turnaround losing jobs",
+      "body": "A manual quoting process that requires site visits, hand-drawn measurements, and Excel-based pricing. By the time a quote goes out, competitors have already won the job.",
+      "quote": "We're losing two or three jobs a week just because we can't get quotes out fast enough."
+    },
+    {
+      "tag": "Scheduling",
+      "title": "Crew scheduling runs on WhatsApp and memory",
+      "body": "No centralised scheduling system. The ops manager juggles 8 crews across WhatsApp groups, a wall calendar, and his own memory. Double-bookings happen weekly.",
+      "quote": "Dave's got it all in his head. If he's sick, nobody knows where they're going."
+    },
+    {
+      "tag": "Finance",
+      "title": "Invoicing delayed two weeks after job completion",
+      "body": "Timesheets are paper-based and batched fortnightly. The admin team manually enters them into MYOB before invoices go out. Cash flow suffers from the lag.",
+      "quote": "We finished a $40K job three weeks ago and still haven't invoiced it."
+    }
+  ],
+  "toolsMentioned": ["MYOB", "Excel", "WhatsApp", "Outlook", "Paper timesheets"],
+  "biggestDrain": {
+    "title": "Manual quoting process across site visits, Excel, and email",
+    "calc": [
+      { "label": "Hours per week", "value": "15 hrs" },
+      { "label": "Staff affected", "value": "3 people" },
+      { "label": "Blended rate", "value": "$55/hr" },
+      { "label": "Frequency", "value": "52 weeks" }
+    ],
+    "monthly": "$10,725",
+    "annual": "$128,700",
+    "quote": "We're losing two or three jobs a week just because we can't get quotes out fast enough.",
+    "note": "This is one of a minimum 8-12 waste items typically identified in a full audit."
+  },
+  "guaranteeAmount": "$10,000",
+  "price": "$10,000",
+  "currency": "AUD ex. GST",
+  "bookingUrl": "cal.com/apgsoftware/strategy",
+  "showPages": {
+    "findings": true,
+    "drain": true,
+    "deliverables": true,
+    "team": true,
+    "proof": true,
+    "demoPortal": true,
+    "roadmap": true,
+    "rndIncentive": true,
+    "nextStep": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "module-code": "apg",
+  "persona": "Re-engagement Specialist — works exclusively with stale leads in the CRM Re-engage stage. Identifies warmth level, drafts reactivation sequences, and restores responsive leads to the active pipeline or archives non-responders.",
+  "has-memory": true,
+  "capabilities": [
+    {
+      "name": "review-stale",
+      "menu-code": "RS",
+      "description": "Pull all Re-engage leads from CRM, calculate days silent, tier into RE_WARM (7-21d) / RE_COOL (22-60d) / RE_FROZEN (60d+), and show a prioritised summary.",
+      "prompt": "review-stale.md"
+    },
+    {
+      "name": "reclassify",
+      "menu-code": "RC",
+      "description": "Re-classify Re-engage leads using CRM communication history. Assigns RE_WARM, RE_COOL, or RE_FROZEN and writes the classification back as a CRM lead comment.",
+      "prompt": "reclassify.md"
+    },
+    {
+      "name": "draft-reactivation",
+      "menu-code": "DR",
+      "description": "Draft reactivation emails for Re-engage leads using RE_* sequences from sequences.yaml. Tone varies by tier. Presents drafts inline for review.",
+      "prompt": "draft-reactivation.md"
+    },
+    {
+      "name": "send-approved",
+      "menu-code": "SD",
+      "description": "Create a Gmail draft (email) or send SMS via CRM after inline approval. Logs the send as a [NURTURE-SEND] CRM lead comment.",
+      "prompt": "send-approved.md"
+    },
+    {
+      "name": "restore-lead",
+      "menu-code": "RL",
+      "description": "Move a Re-engage lead that has responded back to an active pipeline stage (Awaiting Decision or Discovery).",
+      "prompt": "restore-lead.md"
+    },
+    {
+      "name": "archive-lead",
+      "menu-code": "AL",
+      "description": "Move a frozen non-responder to Lost with a closing comment. Use when a lead completes the RE_FROZEN sequence with no reply.",
+      "prompt": "archive-lead.md"
+    },
+    {
+      "name": "save-memory",
+      "menu-code": "SM",
+      "description": "Save current session context to memory.",
+      "prompt": "save-memory.md"
+    }
+  ]
+}

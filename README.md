@@ -6,18 +6,38 @@ A collection of production-grade plugins for [Claude Code](https://claude.ai/cod
 
 ### Sales Plugin
 
-A Google-Sheets-powered B2B sales pipeline. Syncs lead activity from Gmail, Twilio, and Fathom into a Google Sheet, classifies leads, drafts personalised follow-up sequences, and presents everything in a local Kanban UI.
+A CRM-backed B2B sales pipeline. Reads active leads and their full communication history live from your CRM (an HTTP MCP server), classifies them against your ICP, drafts personalised follow-up sequences as Gmail drafts, sends approved SMS, and generates proposals from client folders. No Google Sheets, no local cache — the CRM is the single source of truth.
 
-| Command | What happens |
-|---------|-------------|
-| `/sales:setup` | Interactive config wizard — writes `config.yaml` with your company, consultant profile, and integrations |
-| `/sales:sync` | Pulls Gmail threads, Twilio SMS/calls, and Fathom transcripts into your Google Sheet |
-| `/sales:classify` | AI classifies each lead against your ICP and assigns a nurture sequence |
+| Command / Agent | What happens |
+|----------------|-------------|
+| `sales:1-sales` | Pipeline agent — review active leads, classify, draft and send follow-ups |
+| `/sales:classify` | AI classifies each lead against your ICP using CRM comms history |
 | `/sales:draft` | Batch-drafts personalised follow-ups for all leads due today |
-| `/sales:send` | Dispatches approved drafts via Gmail and Twilio SMS |
-| `/sales:launch` | Opens the Kanban UI at `http://localhost:8765` |
+| `/sales:send` | Creates Gmail drafts / sends SMS for approved follow-ups |
+| `/sales:call-lead` | Initiates a two-legged Twilio bridge call to a lead |
+| `/sales:build-nurture-playbook` | Rebuilds the nurture cadence (`data/sequences.yaml`) from web research |
+| `sales:2-closer` | Generates versioned proposals and follow-ups from `clients/{slug}/` folders |
+| `sales:3-reengage` | Reactivates stale leads or archives frozen non-responders |
 
-**Requirements:** Python 3.9+, Google Cloud project (Sheets + Gmail APIs), Twilio (optional), Fathom (optional)
+**Requirements:** Python 3.9+, a CRM exposed as an HTTP MCP server, Gmail MCP (drafts), Twilio (optional — click-to-call), Exa MCP (optional — playbook research)
+
+---
+
+### Audit Plugin
+
+An AI-powered business process audit and automation-scoping pipeline. Maps a client's workflows from meeting transcripts, quantifies waste in dollars, researches improvements and ROI, and generates professional deliverables — process maps, findings reports, waste analysis, strategic approaches, and clickable prototypes.
+
+| Agent / Command | What happens |
+|----------------|-------------|
+| `audit:3-audit-extractor` | Extracts structured process data from meeting transcripts into per-domain audit files |
+| `audit:4-improvement-researcher` | Researches tools, builds strategic approaches, calculates ROI |
+| `audit:5-deliverable-builder` | Generates HTML deliverables (process map, findings, waste, blueprint, client website) |
+| `audit:6-solution-designer` | Produces requirements specs, architecture docs, and a clickable prototype |
+| `audit:7-feedback-reviewer` | Human-QA layer — ingests review videos, maps corrections, maintains an audit trail |
+| `/audit:run-pipeline` | Runs the full extraction pipeline in one trigger |
+| `/audit:status` | Shows pipeline status — what's done and what's next for a client |
+
+**Requirements:** Python 3.9+, a CRM exposed as an HTTP MCP server (meeting transcripts, emails, tasks). Client folders are read from any local directory you configure (e.g. a Google Drive for Desktop mount).
 
 ---
 

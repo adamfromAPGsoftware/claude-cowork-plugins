@@ -1,0 +1,2430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Operational Audit Proposal</title>
+<link rel="icon" href="https://pub-66c549f8c8d44c16ab441b6668d7a12a.r2.dev/APG%20Logo%20Rounded.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     OPERATIONAL AUDIT PROPOSAL — single-file dynamic template
+     ============================================================
+
+     HOW IT WORKS
+     ────────────
+     Everything client-specific lives in the JSON block immediately
+     below this comment (#proposal-data). The render code at the
+     bottom of the file reads that JSON and stamps it into the
+     layout. NEVER touch the markup outside the JSON for per-client
+     work — edit JSON only.
+
+     The page is fixed A4 (210 × 297 mm) with `overflow: hidden` per
+     page. If you push past the soft limits below the bottom of the
+     page is clipped silently. Stay inside the ranges and you'll be
+     safe.
+
+     ============================================================
+     SCHEMA — every field, with character / array limits.
+     ============================================================
+     LEGEND
+       [REQ]   required — template breaks or looks wrong without it
+       [opt]   optional — omit to hide that element entirely
+       N–M     recommended character count (or array length)
+       ⚑       exceeding the upper bound will overflow / clip
+
+     ─── Document metadata ──────────────────────────────────────
+     doc.title         [REQ] 12–35 chars · header strip ⚑45
+     doc.client        [REQ]  4–40 chars · subtitle on every page ⚑55
+     doc.contact       [REQ]  3–30 chars · cover salutation
+     doc.date          [REQ]  8–18 chars · "1 May 2026" style
+     doc.opener        [REQ] 60–280 chars · cover pull-quote, italic.
+                              1–3 sentences. ⚑350 starts crowding.
+
+     ─── PAGE 2 · What we heard ─────────────────────────────────
+     findings[]        [opt] array of 1–6.  4+ auto-compacts density.
+       .tag            [REQ]  3–18 chars · category pill
+       .title          [REQ] 25–90 chars · 1–2 lines ⚑110
+       .body           [opt] 60–260 chars · context ⚑320
+       .quote          [opt] 30–180 chars · italic verbatim ⚑220
+     toolsMentioned[]  [opt] 0–12 chips · 2–25 chars each.
+                              Set [] to hide the row entirely.
+
+     ─── PAGE 3 · Biggest drain ─────────────────────────────────
+     biggestDrain.title    [REQ] 25–80 chars
+     biggestDrain.calc[]   [REQ] array of 2–6 rows
+       .label              [REQ]  8–25 chars (left column)
+       .value              [REQ]  4–20 chars (right column)
+     biggestDrain.monthly  [REQ] pre-formatted, e.g. "$10,725"
+     biggestDrain.annual   [opt] pre-formatted, e.g. "$128,700"
+     biggestDrain.quote    [opt] 30–220 chars · verbatim
+     biggestDrain.note     [opt] 30–200 chars · dark caveat band.
+                                 Omit to hide the band.
+
+     ─── Pricing / contact / legal (shared) ─────────────────────
+     guaranteeAmount   [REQ] e.g. "$10,000" or "$5K" · used in 2 places
+     price             [REQ] e.g. "$10,000" · pre-formatted, no math
+     currency          [REQ] e.g. "AUD ex. GST"
+     bookingUrl        [REQ] 15–50 chars · link + visible text
+     contactEmail      [REQ] standard email
+     legalEntity       [REQ] 10–60 chars · footer
+     abn               [REQ] standard ABN format
+     address           [REQ] 30–100 chars · single line, footer
+
+     ─── PAGE 4 · What the audit delivers ───────────────────────
+     deliverablesIntro [opt] 60–200 chars · lead paragraph
+     deliverables[]    [REQ] array of 4–6 cards
+       .title          [REQ] 12–45 chars
+       .body           [REQ] 60–260 chars
+       .tag            [REQ]  8–50 chars · pill caption
+
+     ─── PAGE 5 · Team ──────────────────────────────────────────
+     teamIntro         [opt] 60–200 chars
+     team[]            [REQ] array of 1 or 2.
+                              1 = full-width card · 2 = side by side.
+       .initials       [opt]  2–3 chars · fallback if photoUrl fails
+       .name           [REQ]  5–30 chars
+       .role           [REQ]  8–50 chars
+       .photoUrl       [opt] URL · falls back to navy initials circle
+       .chips[]        [opt] array of 2–6
+         .label             4–25 chars
+         .green             bool · highlight green
+       .body           [REQ] 80–280 chars
+       .list[]         [opt] 2–5 items · 20–80 chars each
+
+     ─── PAGE 6 · Proof (channels + speaking) ───────────────────
+     proofTitle        [REQ] 30–80 chars · big headline
+     proofStats[]      [REQ] array of 3–5 entries
+       .value          [REQ]  2–8 chars · big Playfair number
+       .label          [REQ] 15–60 chars · uppercase caption
+     social            [opt] container · renders the channel-card row.
+                              Provide 1–3 of: youtube / skool / upwork.
+       .youtube|skool|upwork
+         .screenshotUrl [REQ] image URL
+         .name          [REQ]  8–30 chars
+         .stats         [REQ] 15–50 chars
+         .url           [REQ] target URL (link)
+         .cta           [opt]  3–15 chars · button label
+         .playable      [opt] bool · adds white play-button overlay
+                              (use on YouTube; non-video sources omit)
+     speakingPhotos[]  [opt] 0 or 3 entries · 3-col grid below cards
+       .url            [REQ] image URL
+       .caption        [REQ]  8–40 chars · uppercase caption
+
+     ─── PAGE 7 · Testimonials ──────────────────────────────────
+     testimonials[]    [REQ] array of 3–5.
+                              One item should be `big: true` (the lead
+                              quote, full-width). All other items wrap
+                              in a 2-col grid below it.
+       .quote          [REQ] 60–350 chars (big), 60–220 chars (medium)
+       .name           [REQ]  5–30 chars
+       .role           [REQ]  8–50 chars
+       .big            [opt] bool · marks the lead testimonial
+       .photoUrl       [opt] image URL · circular headshot.
+                              Falls back to initials if 404.
+       .videoUrl       [opt] iframe-embeddable URL (Cloudflare Stream,
+                              YouTube embed). If present, renders a
+                              modal-triggering Watch button.
+                              On the BIG testimonial this turns the
+                              card into a 2-col layout with a video
+                              thumbnail on the right.
+                              If the KEY exists but the value is "",
+                              renders a dashed "Paste video URL"
+                              placeholder (useful while drafting).
+                              Omit the key entirely for no UI.
+       .videoThumbUrl  [opt] image URL · used as the play poster on
+                              big testimonials. Defaults to photoUrl.
+
+     ─── PAGE 8 · See the deliverable (demo portal) ─────────────
+     demoPortal.url        [REQ] 20–50 chars · fake address bar
+     demoPortal.clientName [REQ]  5–30 chars · "\n" becomes <br>
+     demoPortal.navItems[] [REQ] array of 4–6 · 10–30 chars each.
+                                 The first item is rendered "active".
+     demoPortal.stage      [REQ] 15–50 chars · stage title
+     demoPortal.stageSub   [REQ] 25–80 chars · subtitle
+     demoPortal.flowLabels [REQ] array of 3–6 · 6–20 chars each
+     demoPortal.findings[] [REQ] exactly 4 entries (the 2×2 grid)
+       .amount             [REQ]  5–15 chars · "$8,400/mo" style
+       .label              [REQ] 25–60 chars
+
+     ─── PAGE 9 · Next step ─────────────────────────────────────
+     Pulls price / currency / bookingUrl / contactEmail / address
+     from the shared block above. No fields of its own.
+
+     ─── showPages (page toggles) ───────────────────────────────
+     Set any to false to skip that whole page. Page numbers re-flow.
+       findings · drain · deliverables · team · proof · demoPortal
+       · roadmap · rndIncentive · nextStep
+     (proof toggles BOTH page 6 and 7 — they're one "section".)
+     (roadmap = "What happens after" page: post-audit build paths,
+      pricing and the ROI/payback case. rndIncentive = R&D Tax
+      Incentive page. Both are static copy, on by default — set false
+      to hide, e.g. hide rndIncentive for non-AU clients.)
+
+     ============================================================
+     OVERFLOW & DENSITY RULES (handled automatically)
+     ============================================================
+       findings.length ≥ 4   → page 2 auto-compacts type + padding
+       findings.length = 1   → intro switches to "One pattern…"
+       toolsMentioned = []   → row hidden
+       biggestDrain.note=""  → dark band hidden
+       team.length = 1       → bio card spans full width
+       photoUrl 404          → falls back to initials circle
+       testimonials.big      → first match renders full-width
+       social.* missing      → channel row drops to 1 or 2 cards
+       speakingPhotos = []   → speaking row hidden entirely
+       videoUrl set + big    → big card becomes 2-col with thumbnail
+       Print / PDF export    → modal + interactive elements are hidden
+
+     ============================================================
+     PROGRAMMATIC USAGE
+     ============================================================
+     // Read template, replace JSON block, save copy:
+     const tpl = await fs.readFile('Operational Audit Proposal.html', 'utf8');
+     const data = { doc: { client: '…' }, findings: [...], ... };
+     const out = tpl.replace(
+       /(<script id="proposal-data"[^>]*>)[\s\S]*?(<\/script>)/,
+       `$1\n${JSON.stringify(data, null, 2)}\n$2`
+     );
+     await fs.writeFile(`Proposal-${slug}.html`, out);
+
+     Then open the HTML and Cmd/Ctrl+P → Save as PDF. Or run
+     headless Chrome to print without opening a browser.
+
+     STATIC CONTENT (DO NOT EDIT PER CLIENT)
+     ────────────────────────────────────────────
+     • All section eyebrows + headings ("What we heard.",
+       "What the audit delivers.", "Who you're working with.",
+       "Why us." — these are voice, not data)
+     • Money-back guarantee band copy
+     • The footer legal line
+     • The 3-card "Includes" row on page 8 below the portal mock
+     • The "View the live portal →" CTA copy
+
+     If you need to change any of THIS, edit the markup directly
+     and save as a new file (e.g. add a v2 alongside the original).
+     ============================================================ -->
+<script id="proposal-data" type="application/json">
+{}
+</script>
+
+<style>
+/* ==========================================================
+   TOKENS (subset of design system, inlined for portability)
+   ========================================================== */
+:root {
+  --navy:#0f172a; --navy-2:#1e293b; --white:#fff;
+  --t1:#0f172a; --t2:#334155; --t3:#475569; --t4:#64748b; --t5:#94a3b8;
+  --bd1:#cbd5e1; --bd2:#e2e8f0; --bg-subtle:#f8fafc; --bg-light:#f1f5f9;
+  --g-dark:#064E3B; --g:#059669; --g-mid:#10B981; --g-light:#34d399;
+  --g-surface:#f0fdf4; --g-border:#bbf7d0; --star:#facc15;
+  --font-d:'Playfair Display', Georgia, serif;
+  --font-b:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ==========================================================
+   PAGE — A4
+   ========================================================== */
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #e5e9ef; }
+body {
+  font-family: var(--font-b);
+  color: var(--t2);
+  -webkit-font-smoothing: antialiased;
+  font-size: 10pt;
+  line-height: 1.55;
+}
+img { display: block; max-width: 100%; }
+
+.page {
+  width: 210mm;
+  height: 297mm;
+  padding: 18mm 18mm 26mm;
+  margin: 0 auto;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+.page:last-child { page-break-after: avoid; break-after: avoid; }
+.page--dark { background: var(--navy); color: #fff; }
+
+@media screen {
+  body { padding: 28px 0; }
+  .page { margin-bottom: 24px; box-shadow: 0 6px 28px rgba(15,23,42,0.10), 0 1px 2px rgba(15,23,42,0.06); }
+}
+@media print {
+  body { background: #fff; padding: 0; }
+  .page { box-shadow: none; margin: 0; }
+}
+
+/* ==========================================================
+   PAGE FRAME — header strip + footer strip on every page
+   ========================================================== */
+.page__header {
+  position: absolute; top: 8mm; left: 18mm; right: 18mm;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--font-b);
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--t5);
+}
+.page__header .left { color: var(--t4); }
+.page--dark .page__header { color: rgba(255,255,255,.45); }
+.page--dark .page__header .left { color: rgba(255,255,255,.55); }
+.page__header .dot { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--g-mid); margin: 0 8px; vertical-align: middle; }
+
+.page__footer {
+  position: absolute; bottom: 8mm; left: 18mm; right: 18mm;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--font-b);
+  font-size: 7.5pt;
+  color: var(--t5);
+}
+.page--dark .page__footer { color: rgba(255,255,255,.45); }
+.page__footer .num { font-family: var(--font-d); font-weight: 700; font-size: 10pt; color: var(--t3); }
+.page--dark .page__footer .num { color: rgba(255,255,255,.7); }
+
+/* ==========================================================
+   TYPOGRAPHY
+   ========================================================== */
+h1, h2, h3, h4, .display { font-family: var(--font-d); color: var(--t1); margin: 0; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-weight: 800; font-size: 44pt; }
+h2 { font-weight: 700; font-size: 28pt; letter-spacing: -0.015em; }
+h3 { font-weight: 700; font-size: 14pt; letter-spacing: -0.01em; }
+h4 { font-family: var(--font-b); font-weight: 700; font-size: 10pt; letter-spacing: 0; }
+
+p { margin: 0 0 8pt; }
+.lead { font-size: 11pt; line-height: 1.55; color: var(--t2); max-width: 130mm; }
+
+.eyebrow {
+  font-family: var(--font-b);
+  font-weight: 700;
+  font-size: 7.5pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--t3);
+  display: inline-block;
+}
+.eyebrow--green { color: var(--g); }
+.eyebrow--on-dark { color: var(--t5); }
+.eyebrow--on-dark-green { color: var(--g-light); }
+
+.section-head { margin-bottom: 10mm; }
+.section-head .eyebrow { margin-bottom: 5mm; }
+.section-head h2 { margin-bottom: 4mm; max-width: 150mm; }
+.section-head .lead { color: var(--t3); }
+
+.page--dark h1, .page--dark h2, .page--dark h3 { color: #fff; }
+.page--dark p, .page--dark .lead { color: rgba(255,255,255,0.75); }
+
+/* ==========================================================
+   PAGE 1 — COVER
+   ========================================================== */
+.cover {
+  display: flex; flex-direction: column;
+  padding: 18mm;
+  height: 297mm;
+}
+.cover__brand-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: auto;
+}
+.cover__brand { display: flex; align-items: center; gap: 4mm; }
+.cover__brand img { width: 14mm; height: 14mm; border-radius: 3mm; }
+.cover__brand-name {
+  font-family: var(--font-d);
+  font-weight: 800;
+  font-size: 12pt;
+  color: #fff;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.cover__meta {
+  text-align: right;
+  font-family: var(--font-b);
+  font-size: 8pt;
+  color: rgba(255,255,255,.6);
+  line-height: 1.7;
+}
+.cover__meta strong { color: rgba(255,255,255,.95); font-weight: 600; }
+
+.cover__center {
+  margin: 22mm 0 0;
+  max-width: 162mm;
+}
+.cover__eyebrow {
+  font-family: var(--font-b);
+  font-weight: 700;
+  font-size: 9pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--g-light);
+  margin-bottom: 10mm;
+  display: inline-block;
+}
+.cover__title {
+  font-family: var(--font-d);
+  font-weight: 800;
+  font-size: 56pt;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin-bottom: 6mm;
+}
+.cover__prepared {
+  font-family: var(--font-b);
+  font-size: 11pt;
+  color: rgba(255,255,255,.6);
+  margin-bottom: 22mm;
+}
+.cover__prepared strong { color: #fff; font-weight: 600; }
+
+.cover__opener {
+  font-family: var(--font-d);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 18pt;
+  line-height: 1.35;
+  color: #fff;
+  max-width: 158mm;
+  padding-left: 8mm;
+  border-left: 3px solid var(--g-mid);
+  letter-spacing: -0.01em;
+}
+
+.cover__bottom {
+  margin-top: auto;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  padding-top: 24mm;
+  font-family: var(--font-b);
+  font-size: 7.5pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.4);
+}
+.cover__bottom .right { letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.7); font-size: 9pt; }
+.cover__bottom .right strong { color: #fff; font-weight: 600; }
+
+/* corner accent on cover */
+.cover__accent {
+  position: absolute;
+  right: 18mm; bottom: 0;
+  width: 100mm; height: 100mm;
+  pointer-events: none;
+  opacity: 0.4;
+}
+.cover__accent::before, .cover__accent::after {
+  content: ''; position: absolute; inset: auto 0 0 auto;
+  border-right: 1px solid rgba(255,255,255,.1);
+  height: 100%;
+}
+.cover__accent::after { right: 40mm; }
+
+/* ==========================================================
+   PAGE — WHAT WE HEARD
+   ========================================================== */
+.findings { display: grid; gap: 7mm; }
+
+/* Density rules \u2014 keeps page 2 tight when more findings come through */
+.findings--count-4 { gap: 5mm; }
+.findings--count-4 .finding { padding: 5mm 0; }
+.findings--count-4 .finding__body { font-size: 9pt; margin-bottom: 3mm; }
+.findings--count-4 .finding__quote { font-size: 10pt; }
+.findings--count-4 .finding h3 { font-size: 13pt; margin-bottom: 2mm; }
+.findings--count-4 .finding__num { font-size: 18pt; }
+
+.findings--count-5 { gap: 4mm; }
+.findings--count-5 .finding { padding: 4mm 0; }
+.findings--count-5 .finding__body { font-size: 8.5pt; margin-bottom: 2mm; line-height: 1.5; }
+.findings--count-5 .finding__quote { font-size: 9.5pt; }
+.findings--count-5 .finding h3 { font-size: 12pt; margin-bottom: 1.5mm; }
+.findings--count-5 .finding__num { font-size: 16pt; }
+
+.findings--count-6 { gap: 3mm; }
+.findings--count-6 .finding { padding: 3mm 0; }
+.findings--count-6 .finding__body { font-size: 8pt; margin-bottom: 1.5mm; line-height: 1.45; }
+.findings--count-6 .finding__quote { font-size: 9pt; padding-left: 4mm; }
+.findings--count-6 .finding h3 { font-size: 11pt; margin-bottom: 1mm; }
+.findings--count-6 .finding__num { font-size: 14pt; }
+.finding {
+  display: grid;
+  grid-template-columns: 28mm 1fr;
+  gap: 6mm;
+  padding: 7mm 0;
+  border-top: 1px solid var(--bd2);
+}
+.finding:last-child { border-bottom: 1px solid var(--bd2); }
+.finding__tag {
+  font-family: var(--font-b);
+  font-weight: 700;
+  font-size: 8pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--g);
+  padding-top: 1mm;
+}
+.finding__num {
+  display: block;
+  font-family: var(--font-d);
+  font-weight: 700;
+  font-size: 22pt;
+  color: var(--t1);
+  letter-spacing: -0.02em;
+  margin-bottom: 2mm;
+  line-height: 1;
+}
+.finding h3 { margin-bottom: 3mm; }
+.finding__body {
+  font-size: 9.5pt; line-height: 1.55; color: var(--t2);
+  margin-bottom: 4mm;
+}
+.finding__quote {
+  font-family: var(--font-d);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 11pt;
+  line-height: 1.4;
+  color: var(--t1);
+  padding-left: 5mm;
+  border-left: 2px solid var(--g-mid);
+  letter-spacing: -0.005em;
+}
+
+.tools-row {
+  margin-top: 8mm;
+  padding: 6mm 7mm;
+  background: var(--bg-subtle);
+  border: 1px solid var(--bd2);
+  border-radius: 2mm;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 3mm;
+}
+.tools-row .label {
+  font-family: var(--font-b);
+  font-weight: 700;
+  font-size: 7.5pt;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-right: 2mm;
+}
+.tools-row .chip {
+  display: inline-block;
+  padding: 1.5mm 3mm;
+  background: #fff;
+  border: 1px solid var(--bd2);
+  border-radius: 999px;
+  font-size: 8.5pt;
+  font-weight: 500;
+  color: var(--t2);
+}
+
+/* ==========================================================
+   PAGE — YOUR BIGGEST DRAIN
+   ========================================================== */
+.drain-card {
+  border: 1px solid var(--bd2);
+  border-left: 3px solid var(--navy);
+  border-radius: 3mm;
+  padding: 10mm 10mm 9mm;
+  background: #fff;
+}
+.drain-card__head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 8mm;
+  padding-bottom: 7mm; margin-bottom: 7mm;
+  border-bottom: 1px solid var(--bd2);
+}
+.drain-card__head h3 {
+  font-size: 16pt; max-width: 110mm; line-height: 1.18;
+}
+.drain-card__badge {
+  flex-shrink: 0;
+  background: var(--g-surface);
+  border: 1px solid var(--g-border);
+  color: var(--g);
+  font-family: var(--font-b);
+  font-weight: 700;
+  font-size: 7.5pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 1.5mm 3mm;
+  border-radius: 999px;
+}
+
+.drain-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 10mm;
+  align-items: center;
+}
+.drain-calc { display: grid; gap: 4mm; }
+.drain-calc__row {
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: baseline;
+  padding-bottom: 3mm;
+  border-bottom: 1px dotted var(--bd2);
+}
+.drain-calc__row:last-child { border: 0; padding: 0; }
+.drain-calc__label {
+  font-family: var(--font-b);
+  font-size: 8pt;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--t3);
+}
+.drain-calc__val {
+  font-family: var(--font-d);
+  font-weight: 700;
+  font-size: 14pt;
+  color: var(--t1);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.drain-total {
+  text-align: left;
+  padding: 8mm;
+  background: var(--bg-subtle);
+  border-radius: 2mm;
+  border-left: 3px solid var(--g);
+}
+.drain-total__label {
+  font-family: var(--font-b);
+  font-weight: 700;
+  font-size: 7.5pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: 3mm;
+}
+.drain-total__monthly {
+  font-family: var(--font-d);
+  font-weight: 800;
+  font-size: 38pt;
+  color: var(--g);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  margin-bottom: 1.5mm;
+}
+.drain-total__monthly span { font-size: 14pt; font-weight: 600; color: var(--t3); letter-spacing: 0; }
+.drain-total__annual {
+  font-family: var(--font-b);
+  font-size: 9pt;
+  color: var(--t3);
+  margin-top: 2mm;
+}
+.drain-total__annual strong { color: var(--t1); font-weight: 700; }
+
+.drain-quote {
+  margin-top: 7mm;
+  font-family: var(--font-d);
+  font-style: italic;
+  font-size: 12pt;
+  line-height: 1.4;
+  color: var(--t1);
+  padding-left: 6mm;
+  border-left: 2px solid var(--g-mid);
+  max-width: 150mm;
+}
+.drain-note {
+  margin-top: 9mm;
+  padding: 5mm 6mm;
+  background: var(--navy);
+  color: rgba(255,255,255,.85);
+  border-radius: 2mm;
+  font-size: 9pt;
+  display: flex; align-items: center; gap: 4mm;
+}
+.drain-note::before {
+  content: '';
+  flex-shrink: 0;
+  width: 6mm; height: 6mm;
+  border-radius: 50%;
+  background: var(--g-light);
+  display: inline-block;
+}
+.drain-note strong { color: #fff; font-weight: 600; }
+
+/* ==========================================================
+   PAGE — DELIVERABLES
+   ========================================================== */
+.deliv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5mm;
+}
+.deliv {
+  border: 1px solid var(--bd2);
+  border-radius: 2mm;
+  padding: 6mm 6mm 5mm;
+  position: relative;
+}
+.deliv__num {
+  font-family: var(--font-d);
+  font-weight: 700;
+  font-size: 22pt;
+  color: var(--g);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 4mm;
+  display: block;
+}
+.deliv h4 {
+  font-family: var(--font-d);
+  font-weight: 700;
+  font-size: 12pt;
+  letter-spacing: -0.01em;
+  color: var(--t1);
+  margin-bottom: 2.5mm;
+  line-height: 1.2;
+}
+.deliv__body {
+  font-size: 8.75pt;
+  line-height: 1.5;
+  color: var(--t2);
+  margin-bottom: 4mm;
+}
+.deliv__tag {
+  display: inline-block;
+  font-family: var(--font-b);
+  font-weight: 700;
+  font-size: 6.75pt;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--t3);
+  padding-top: 3mm;
+  border-top: 1px solid var(--bd2);
+  width: 100%;
+}
+
+.guarantee-band {
+  margin-top: 7mm;
+  background: var(--navy);
+  border-radius: 3mm;
+  padding: 7mm 9mm;
+  display: grid;
+  grid-template-columns: 46mm 1fr auto;
+  gap: 8mm;
+  align-items: center;
+  color: #fff;
+}
+.guarantee-band__amount {
+  font-family: var(--font-d);
+  font-weight: 800;
+  font-size: 34pt;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--g-light);
+  white-space: nowrap;
+}
+.guarantee-band__label {
+  font-family: var(--font-b);
+  font-weight: 700;
+  font-size: 7pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+  margin-bottom: 2mm;
+}
+.guarantee-band h3 {
+  font-size: 13pt; color: #fff; margin-bottom: 2mm;
+  line-height: 1.2;
+}
+.guarantee-band p {
+  font-size: 9pt; color: rgba(255,255,255,.7); margin: 0; max-width: 90mm;
+}
+.guarantee-band__seal {
+  width: 18mm; height: 18mm;
+  border: 1.5px solid var(--g-light);
+  color: var(--g-light);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-d);
+  font-weight: 700;
+  font-size: 8.5pt;
+  text-align: center;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  padding: 2mm;
+}
+
+/* ==========================================================
+   PAGE — TEAM
+   ========================================================== */
+.team-intro p { max-width: 160mm; }
+
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6mm;
+  margin-top: 4mm;
+}
+.bio {
+  border: 1px solid var(--bd2);
+  border-radius: 3mm;
+  padding: 7mm 7mm 6mm;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.bio__head {
+  display: flex; align-items: center; gap: 5mm;
+  padding-bottom: 5mm;
+  margin-bottom: 5mm;
+  border-bottom: 1px solid var(--bd2);
+}
+.bio__photo {
+  width: 22mm; height: 22mm;
+  border-radius: 50%;
+  background: var(--navy);
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid var(--bd2);
+  position: relative;
+  display: block;
+}
+.bio__photo::before {
+  content: attr(data-initials);
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-d);
+  font-weight: 800;
+  font-size: 16pt;
+  color: #fff;
+  letter-spacing: 0.02em;
+  z-index: 1;
+}
+.bio__photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  position: absolute; inset: 0;
+  z-index: 2;
+}
+.bio__text { min-width: 0; flex: 1; }
+.bio__name { white-space: nowrap; }
+.bio__name {
+  font-family: var(--font-d);
+  font-weight: 800;
+  font-size: 15pt;
+  letter-spacing: -0.015em;
+  color: var(--t1);
+  margin-bottom: 1mm;
+}
+.bio__role {
+  font-family: var(--font-b);
+  font-size: 8.5pt;
+  color: var(--t3);
+  font-weight: 500;
+}
+.bio__chips {
+  display: flex; flex-wrap: wrap; gap: 2mm;
+  margin-bottom: 5mm;
+}
+.bio__chip {
+  font-family: var(--font-b);
+  font-size: 7pt;
+  font-weight: 600;
+  padding: 1mm 2.5mm;
+  background: var(--bg-light);
+  border-radius: 999px;
+  color: var(--t2);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.bio__chip--green { background: var(--g-surface); color: var(--g-dark); }
+.bio__body {
+  font-size: 8.75pt;
+  line-height: 1.5;
+  color: var(--t2);
+  margin-bottom: 4mm;
+  flex: 1;
+}
+.bio__list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 2mm;
+  padding-top: 4mm;
+  border-top: 1px solid var(--bd2);
+}
+.bio__list li {
+  font-size: 8pt;
+  color: var(--t2);
+  padding-left: 5mm;
+  position: relative;
+  line-height: 1.4;
+}
+.bio__list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 1.3mm;
+  width: 2.5mm; height: 2.5mm;
+  background: var(--g);
+  border-radius: 50%;
+}
+
+/* ==========================================================
+   PAGE — PROOF
+   ========================================================== */
+.proof-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-bottom: 10mm;
+  padding: 6mm 0;
+  border-top: 1px solid var(--bd2);
+  border-bottom: 1px solid var(--bd2);
+}
+.proof-stat {
+  padding: 0 5mm;
+  border-right: 1px solid var(--bd2);
+}
+.proof-stat:last-child { border-right: 0; }
+.proof-stat__v {
+  font-family: var(--font-d);
+  font-weight: 800;
+  font-size: 26pt;
+  line-height: 1;
+  color: var(--t1);
+  letter-spacing: -0.025em;
+  margin-bottom: 2mm;
+}
+.proof-stat__v span { color: var(--g); }
+.proof-stat__l {
+  font-family: var(--font-b);
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--t3);
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.testimonials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm;
+}
+.testimonial {
+  border: 1px solid var(--bd2);
+  border-radius: 2mm;
+  padding: 4mm 4.5mm 3.5mm;
+  display: flex; flex-direction: column;
+}
+.testimonial--big { grid-column: 1 / -1; }
+.testimonial__stars {
+  color: var(--star); font-size: 8.5pt; letter-spacing: 0.05em; margin-bottom: 2.5mm; font-family: serif;
+}
+.testimonial__quote {
+  font-family: var(--font-d);
+  font-style: italic;
+  font-size: 9.5pt;
+  line-height: 1.45;
+  color: var(--t1);
+  margin-bottom: 3.5mm;
+  flex: 1;
+  letter-spacing: -0.005em;
+}
+.testimonial--big .testimonial__quote { font-size: 11.5pt; line-height: 1.45; }
+.testimonial__by {
+  display: flex; align-items: center; gap: 3mm;
+  padding-top: 3mm; border-top: 1px solid var(--bd2);
+}
+.testimonial__by > div:not(.testimonial__initials) { flex: 1; min-width: 0; }
+.testimonial__initials {
+  width: 8mm; height: 8mm; border-radius: 50%;
+  background: var(--navy); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-d); font-weight: 700; font-size: 8.5pt;
+  flex-shrink: 0;
+  letter-spacing: 0;
+}
+.testimonial__name { font-family: var(--font-b); font-weight: 700; font-size: 9pt; color: var(--t1); line-height: 1.2; }
+.testimonial__role { font-family: var(--font-b); font-size: 8pt; color: var(--t3); line-height: 1.3; }
+
+/* Real headshot in testimonial */
+.testimonial__photo {
+  width: 9mm; height: 9mm; border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--bg-light);
+  border: 1px solid var(--bd2);
+}
+
+/* Proof channel cards (YouTube + Skool + Upwork) */
+.proof-channels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4mm;
+  margin-bottom: 7mm;
+}
+.proof-channel {
+  border: 1px solid var(--bd2);
+  border-radius: 2.5mm;
+  overflow: hidden;
+  background: #fff;
+  display: flex; flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+.proof-channel__shot {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-light);
+  overflow: hidden;
+}
+.proof-channel__shot img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.proof-channel__play {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, rgba(15,23,42,0) 40%, rgba(15,23,42,0.45) 100%);
+}
+.proof-channel__play::after {
+  content: '';
+  width: 14mm; height: 14mm; border-radius: 50%;
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 4px 14px rgba(15,23,42,0.25);
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23059669"><path d="M8 5v14l11-7z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: 55% center;
+  background-size: 50% 50%;
+}
+.proof-channel__meta {
+  padding: 3.5mm 4mm 4mm;
+  display: flex; align-items: center; justify-content: space-between; gap: 2.5mm;
+  border-top: 1px solid var(--bd2);
+  flex: 1;
+}
+.proof-channel__name {
+  font-family: var(--font-b); font-weight: 700; font-size: 9pt;
+  color: var(--t1); letter-spacing: -0.005em; line-height: 1.25;
+}
+.proof-channel__stats {
+  font-family: var(--font-b); font-size: 7.5pt; color: var(--t3);
+  margin-top: 0.5mm;
+  line-height: 1.3;
+}
+.proof-channel__cta {
+  font-family: var(--font-b); font-weight: 700; font-size: 7.5pt;
+  color: #fff; letter-spacing: 0.02em;
+  white-space: nowrap;
+  background: var(--g);
+  padding: 2mm 3.5mm;
+  border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 1.5mm;
+  transition: background 140ms;
+  flex-shrink: 0;
+}
+.proof-channel:hover .proof-channel__cta { background: var(--g-dark); }
+
+/* Speaking grid */
+.speaking-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4mm;
+}
+.speaking-photo {
+  border: 1px solid var(--bd2);
+  border-radius: 2mm;
+  overflow: hidden;
+  background: var(--bg-light);
+  display: flex; flex-direction: column;
+}
+.speaking-photo__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+.speaking-photo__cap {
+  padding: 2.5mm 3.5mm 3mm;
+  font-family: var(--font-b); font-size: 7.5pt;
+  font-weight: 600; color: var(--t2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-top: 1px solid var(--bd2);
+  background: #fff;
+}
+
+/* Upwork reviews collage */
+.upwork-collage {
+  margin-top: 6mm;
+  border: 1px solid var(--bd2);
+  border-radius: 2mm;
+  overflow: hidden;
+  background: var(--bg-light);
+}
+.upwork-collage__head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 3mm 5mm;
+  border-bottom: 1px solid var(--bd2);
+  background: #fff;
+}
+.upwork-collage__label {
+  font-family: var(--font-b); font-weight: 700;
+  font-size: 7pt; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--t4);
+}
+.upwork-collage__rating {
+  font-family: var(--font-b); font-weight: 700;
+  font-size: 9pt; color: var(--t1);
+}
+.upwork-collage__rating .stars { color: var(--star); margin-right: 1.5mm; font-family: serif; }
+.upwork-collage__img {
+  width: 100%;
+  max-height: 38mm;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* Testimonial video CTA */
+.testimonial--big.testimonial--video {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 6mm;
+  align-items: stretch;
+}
+.testimonial__text-col {
+  display: flex; flex-direction: column;
+  min-width: 0;
+}
+.testimonial__video-thumb {
+  appearance: none;
+  border: 1px solid var(--bd2);
+  background: var(--navy);
+  border-radius: 2mm;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 50mm;
+  transition: transform 140ms, box-shadow 140ms, border-color 140ms;
+  font-family: inherit;
+}
+.testimonial__video-thumb:hover {
+  border-color: var(--g);
+  transform: translateY(-0.5mm);
+  box-shadow: 0 6px 16px rgba(15,23,42,0.12);
+}
+.testimonial__video-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  display: block;
+  filter: brightness(0.78);
+}
+.testimonial__video-thumb .play {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -55%);
+  width: 18mm; height: 18mm;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 6px 18px rgba(15,23,42,0.35);
+  display: flex; align-items: center; justify-content: center;
+}
+.testimonial__video-thumb .play::after {
+  content: '';
+  width: 0; height: 0;
+  border-style: solid;
+  border-width: 4mm 0 4mm 6mm;
+  border-color: transparent transparent transparent var(--g);
+  margin-left: 1.5mm;
+}
+.testimonial__video-thumb .cap {
+  position: absolute;
+  left: 4mm; right: 4mm; bottom: 3.5mm;
+  font-family: var(--font-b); font-weight: 700;
+  font-size: 9pt; color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  letter-spacing: -0.005em;
+  display: flex; align-items: center; justify-content: space-between; gap: 2mm;
+}
+.testimonial__video-thumb .cap .dur {
+  font-family: var(--font-b); font-weight: 600;
+  font-size: 7.5pt; color: rgba(255,255,255,0.9);
+  background: rgba(15,23,42,0.55);
+  padding: 1mm 2.5mm;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.testimonial__video-row {
+  margin-top: 3mm;
+  padding-top: 3mm;
+  border-top: 1px dashed var(--bd2);
+  display: flex; align-items: center; gap: 3mm;
+  flex-wrap: wrap;
+}
+.testimonial__video-btn {
+  appearance: none; border: 0;
+  display: inline-flex; align-items: center; gap: 1.5mm;
+  background: var(--g);
+  color: #fff !important;
+  text-decoration: none;
+  font-family: var(--font-b); font-weight: 700; font-size: 8.5pt;
+  letter-spacing: -0.005em;
+  padding: 2.5mm 5mm;
+  border-radius: 999px;
+  transition: background 140ms;
+  cursor: pointer;
+}
+.testimonial__video-btn:hover { background: var(--g-dark); }
+.testimonial__video-btn .ico { font-size: 9pt; line-height: 1; }
+.testimonial__video-placeholder {
+  display: inline-flex; align-items: center; gap: 2mm;
+  border: 1px dashed var(--bd1);
+  background: var(--bg-subtle);
+  color: var(--t4);
+  font-family: var(--font-b); font-size: 8pt; font-weight: 600;
+  padding: 2mm 4mm;
+  border-radius: 999px;
+  font-style: italic;
+  letter-spacing: 0;
+}
+.testimonial__video-placeholder::before {
+  content: '⧉';
+  color: var(--g);
+  font-style: normal;
+  font-size: 10pt;
+  line-height: 1;
+}
+
+/* Testimonials page wrapper (page 7) */
+.testimonials-page-head { margin-bottom: 7mm; }
+
+/* Video lightbox */
+.video-modal {
+  position: fixed; inset: 0;
+  z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px;
+}
+.video-modal[hidden] { display: none; }
+.video-modal__backdrop {
+  position: absolute; inset: 0;
+  background: rgba(15,23,42,0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.video-modal__frame {
+  position: relative;
+  width: min(1100px, 100%);
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.55);
+}
+.video-modal__frame iframe {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  border: 0;
+}
+.video-modal__close {
+  position: absolute;
+  top: -44px; right: 0;
+  appearance: none; border: 0;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  font-size: 22px; font-weight: 400; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-family: var(--font-b);
+  transition: background 140ms;
+}
+.video-modal__close:hover { background: rgba(255,255,255,0.2); }
+@media print {
+  .video-modal { display: none !important; }
+}
+
+/* ==========================================================
+   PAGE — DELIVERABLE PORTAL
+   ========================================================== */
+.portal-frame {
+  margin-top: 6mm;
+  border: 1px solid var(--bd2);
+  border-radius: 3mm;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.08), 0 1px 2px rgba(15,23,42,0.04);
+}
+.portal-bar {
+  display: flex; align-items: center; gap: 3mm;
+  padding: 3mm 5mm;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--bd2);
+}
+.portal-bar__dots { display: flex; gap: 1.5mm; }
+.portal-bar__dot { width: 2.5mm; height: 2.5mm; border-radius: 50%; background: var(--bd1); }
+.portal-bar__url {
+  flex: 1;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 8pt;
+  color: var(--t3);
+  background: #fff;
+  border: 1px solid var(--bd2);
+  border-radius: 999px;
+  padding: 1.5mm 5mm;
+  text-align: center;
+}
+.portal-bar__url strong { color: var(--t1); font-weight: 600; }
+
+.portal-body {
+  display: grid;
+  grid-template-columns: 38mm 1fr;
+  min-height: 95mm;
+}
+.portal-side {
+  background: var(--navy);
+  color: rgba(255,255,255,.7);
+  padding: 6mm 5mm;
+}
+.portal-side__brand {
+  display: flex; align-items: center; gap: 2.5mm;
+  margin-bottom: 6mm;
+  padding-bottom: 5mm;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.portal-side__brand img { width: 7mm; height: 7mm; border-radius: 1.5mm; }
+.portal-side__brand span {
+  font-family: var(--font-d); font-weight: 700; font-size: 9pt; color: #fff; letter-spacing: -0.01em;
+}
+.portal-side__client {
+  font-family: var(--font-b);
+  font-size: 7pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+  margin-bottom: 1.5mm;
+}
+.portal-side__client-name {
+  font-family: var(--font-d);
+  font-weight: 700; font-size: 11pt;
+  color: #fff; margin-bottom: 6mm;
+  letter-spacing: -0.01em;
+}
+.portal-side__nav {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 1mm;
+}
+.portal-side__nav li {
+  padding: 2mm 2.5mm;
+  border-radius: 1.5mm;
+  font-size: 8pt;
+  color: rgba(255,255,255,.65);
+}
+.portal-side__nav li.active {
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  border-left: 2px solid var(--g-light);
+}
+
+.portal-main { padding: 6mm 6mm 5mm; }
+.portal-main__head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 5mm;
+}
+.portal-main__title {
+  font-family: var(--font-d);
+  font-weight: 700; font-size: 14pt;
+  color: var(--t1);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin-bottom: 1.5mm;
+}
+.portal-main__sub { font-size: 8pt; color: var(--t3); }
+.portal-main__pill {
+  font-family: var(--font-b); font-size: 7pt; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--g);
+  background: var(--g-surface);
+  border: 1px solid var(--g-border);
+  padding: 1.5mm 2.5mm;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.portal-flow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2mm;
+  margin-bottom: 5mm;
+}
+.portal-flow__step {
+  text-align: center;
+  padding: 3.5mm 1mm;
+  background: var(--bg-subtle);
+  border: 1px solid var(--bd2);
+  border-radius: 1.5mm;
+  position: relative;
+}
+.portal-flow__step:not(:last-child)::after {
+  content: '›';
+  position: absolute;
+  right: -2.7mm; top: 50%;
+  transform: translateY(-50%);
+  font-size: 12pt;
+  color: var(--t5);
+  font-weight: 400;
+  z-index: 2;
+}
+.portal-flow__n {
+  font-family: var(--font-d); font-weight: 700;
+  font-size: 9.5pt; color: var(--g);
+  display: block; line-height: 1; margin-bottom: 1mm;
+  letter-spacing: -0.01em;
+}
+.portal-flow__l {
+  font-family: var(--font-b);
+  font-size: 6.5pt;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--t2);
+  line-height: 1.2;
+}
+
+.portal-findings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3mm;
+  margin-top: 3mm;
+}
+.portal-finding {
+  border: 1px solid var(--bd2);
+  border-left: 2px solid var(--g);
+  border-radius: 1.5mm;
+  padding: 3.5mm 4mm;
+}
+.portal-finding__amt {
+  font-family: var(--font-d); font-weight: 800;
+  font-size: 13pt; color: var(--g);
+  line-height: 1; letter-spacing: -0.02em;
+  margin-bottom: 1.5mm;
+}
+.portal-finding__l {
+  font-family: var(--font-b);
+  font-size: 7.5pt; color: var(--t2); line-height: 1.35;
+}
+
+.portal-includes {
+  display: grid; grid-template-columns: 1fr 1fr auto;
+  gap: 5mm;
+  align-items: center;
+  margin-top: 8mm;
+}
+.portal-inc__label {
+  font-family: var(--font-b); font-weight: 700;
+  font-size: 7pt; letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--g);
+  margin-bottom: 2mm;
+}
+.portal-inc__value {
+  font-family: var(--font-b); font-size: 9pt; color: var(--t1); font-weight: 500; line-height: 1.4;
+}
+.portal-cta {
+  display: inline-flex; align-items: center; gap: 2.5mm;
+  background: var(--navy); color: #fff !important;
+  text-decoration: none;
+  font-family: var(--font-b); font-weight: 700; font-size: 9pt;
+  letter-spacing: -0.005em;
+  padding: 4mm 6mm;
+  border-radius: 2mm;
+  transition: background 140ms;
+  white-space: nowrap;
+}
+.portal-cta:hover { background: var(--g-dark); }
+.portal-cta__arrow { font-family: var(--font-d); font-size: 12pt; line-height: 1; color: var(--g-mid); font-weight: 700; }
+
+/* ==========================================================
+   PAGE — NEXT STEP
+   ========================================================== */
+.price-box {
+  border: 2px solid var(--navy);
+  border-radius: 3mm;
+  padding: 12mm 12mm 10mm;
+  margin-top: 6mm;
+  background: #fff;
+  position: relative;
+}
+.price-box__head {
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8mm;
+  padding-bottom: 9mm;
+  margin-bottom: 9mm;
+  border-bottom: 1px solid var(--bd2);
+}
+.price-box__title {
+  font-family: var(--font-b); font-weight: 700;
+  font-size: 8pt; letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--t3); margin-bottom: 3mm;
+}
+.price-box__amount {
+  font-family: var(--font-d); font-weight: 800;
+  font-size: 64pt; line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--t1);
+}
+.price-box__currency {
+  font-family: var(--font-b); font-size: 9pt;
+  color: var(--t3); font-weight: 500;
+  margin-top: 2mm;
+}
+.price-box__includes p {
+  font-family: var(--font-b); font-size: 9.5pt; line-height: 1.55;
+  color: var(--t2); margin: 0;
+}
+.price-box__includes .lbl {
+  font-family: var(--font-b); font-weight: 700;
+  font-size: 8pt; letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--t3); margin-bottom: 3mm;
+  display: block;
+}
+
+.price-guarantee {
+  background: var(--g-surface);
+  border: 1px solid var(--g-border);
+  border-radius: 2mm;
+  padding: 6mm 7mm;
+  display: flex; align-items: center; gap: 5mm;
+  margin-bottom: 9mm;
+}
+.price-guarantee__icon {
+  width: 12mm; height: 12mm; flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--g);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-d); font-weight: 800; font-size: 14pt;
+}
+.price-guarantee__title {
+  font-family: var(--font-d); font-weight: 700;
+  font-size: 12pt; color: var(--t1); margin-bottom: 1.5mm;
+  letter-spacing: -0.01em;
+}
+.price-guarantee__body {
+  font-size: 9pt; color: var(--t2); line-height: 1.5; margin: 0;
+}
+
+.cta-block {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 3mm;
+  padding: 10mm;
+  margin-top: 5mm;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8mm;
+}
+.cta-block h3 {
+  font-size: 16pt; color: #fff;
+  margin-bottom: 2mm;
+  line-height: 1.15;
+}
+.cta-block p {
+  font-size: 9pt; color: rgba(255,255,255,.7);
+  margin: 0;
+}
+.cta-block .url {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 8.5pt;
+  color: var(--g-light);
+}
+.cta-button {
+  display: inline-flex; align-items: center; gap: 3mm;
+  background: var(--g);
+  color: #fff;
+  font-family: var(--font-b); font-weight: 700; font-size: 10pt;
+  padding: 5mm 8mm;
+  border-radius: 2mm;
+  text-decoration: none;
+  white-space: nowrap;
+  letter-spacing: 0.005em;
+}
+
+.business-info {
+  position: absolute;
+  bottom: 16mm; left: 18mm; right: 18mm;
+  padding-top: 6mm;
+  border-top: 1px solid var(--bd2);
+  display: flex; justify-content: space-between; align-items: flex-end;
+  font-family: var(--font-b);
+  font-size: 8pt;
+  color: var(--t3);
+  line-height: 1.5;
+}
+.business-info strong { color: var(--t1); font-weight: 600; }
+
+/* ==========================================================
+   PAGES 9–10 — ROADMAP + R&D TAX INCENTIVE
+   ========================================================== */
+.rnd-headline {
+  background: var(--g-surface);
+  border: 1px solid var(--g-border);
+  border-radius: 3mm;
+  padding: 7mm 8mm;
+  display: flex; align-items: center; gap: 6mm;
+  margin-bottom: 7mm;
+}
+.rnd-headline__pct {
+  font-family: var(--font-d); font-weight: 800;
+  font-size: 38pt; line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--g); flex-shrink: 0;
+}
+.rnd-headline__title {
+  font-family: var(--font-d); font-weight: 700;
+  font-size: 13pt; color: var(--t1); margin-bottom: 2mm;
+  letter-spacing: -0.01em; line-height: 1.2;
+}
+.rnd-headline__body {
+  font-size: 9pt; color: var(--t2); line-height: 1.5; margin: 0;
+}
+.rnd-cols {
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 6mm;
+  align-items: start;
+}
+.rnd-cap {
+  font-family: var(--font-b); font-weight: 700;
+  font-size: 8pt; letter-spacing: 0.13em; text-transform: uppercase;
+  color: var(--t3); margin-bottom: 4mm;
+}
+.rnd-table {
+  border: 1px solid var(--bd2); border-radius: 2mm;
+  overflow: hidden;
+}
+.rnd-row {
+  display: grid; grid-template-columns: 1fr auto auto; gap: 4mm;
+  align-items: baseline;
+  padding: 4mm 5mm;
+  border-bottom: 1px dotted var(--bd2);
+}
+.rnd-row:last-child { border-bottom: 0; }
+.rnd-row__build { font-family: var(--font-b); font-size: 9pt; color: var(--t2); font-weight: 600; }
+.rnd-row__quoted { font-family: var(--font-b); font-size: 9pt; color: var(--t4); text-decoration: line-through; text-align: right; }
+.rnd-row__eff { font-family: var(--font-d); font-weight: 700; font-size: 13pt; color: var(--g); white-space: nowrap; text-align: right; }
+.rnd-row--head { background: var(--bg-subtle); }
+.rnd-row--head .rnd-row__build,
+.rnd-row--head .rnd-row__quoted,
+.rnd-row--head .rnd-row__eff {
+  font-family: var(--font-b); font-weight: 700; font-size: 6.75pt;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--t4);
+  text-decoration: none;
+}
+.rnd-crit {
+  display: flex; gap: 3mm; align-items: flex-start;
+  padding: 3.5mm 0;
+  border-bottom: 1px dotted var(--bd2);
+}
+.rnd-crit:last-child { border-bottom: 0; }
+.rnd-crit__tick {
+  width: 5mm; height: 5mm; flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--g-surface); color: var(--g);
+  border: 1px solid var(--g-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 7.5pt; font-weight: 800;
+}
+.rnd-crit__txt { font-size: 8.5pt; color: var(--t2); line-height: 1.4; }
+.rnd-crit__txt strong { color: var(--t1); font-weight: 700; }
+.rnd-disclaimer {
+  margin-top: 7mm;
+  font-family: var(--font-b);
+  font-size: 7.5pt; line-height: 1.45;
+  color: var(--t4);
+  border-top: 1px solid var(--bd2);
+  padding-top: 4mm;
+}
+
+/* --- Roadmap / "what happens after" page (page 9) --- */
+.roadmap-menu {
+  border: 1px solid var(--bd2);
+  border-radius: 2mm;
+  overflow: hidden;
+  margin-bottom: 6mm;
+}
+.path-row {
+  display: grid;
+  grid-template-columns: 9mm 1fr auto;
+  gap: 5mm;
+  align-items: center;
+  padding: 4.5mm 6mm;
+  border-bottom: 1px dotted var(--bd2);
+}
+.path-row:last-child { border-bottom: 0; }
+.path-row__num {
+  font-family: var(--font-d); font-weight: 700;
+  font-size: 16pt; color: var(--g); line-height: 1;
+  letter-spacing: -0.02em;
+}
+.path-row__name {
+  font-family: var(--font-d); font-weight: 700;
+  font-size: 12pt; color: var(--t1); line-height: 1.1;
+  margin-bottom: 1mm; letter-spacing: -0.01em;
+}
+.path-row__desc {
+  font-family: var(--font-b); font-size: 8.25pt;
+  color: var(--t3); line-height: 1.4;
+}
+.path-row__price {
+  font-family: var(--font-d); font-weight: 700;
+  font-size: 12.5pt; color: var(--t1); white-space: nowrap;
+  text-align: right; letter-spacing: -0.01em;
+}
+.path-row__price span {
+  display: block;
+  font-family: var(--font-b); font-weight: 600;
+  font-size: 6.5pt; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--t4); margin-top: 1.5mm;
+}
+.path-row__price .path-row__rnd {
+  font-weight: 700;
+  font-size: 7.5pt; letter-spacing: 0; text-transform: none;
+  color: var(--g); margin-top: 1.5mm;
+}
+.roadmap-note {
+  font-family: var(--font-b); font-size: 8.5pt;
+  color: var(--t3); line-height: 1.5; margin: 0 0 6mm;
+}
+.roadmap-note strong { color: var(--t1); font-weight: 700; }
+.roi-band {
+  background: var(--navy);
+  border-radius: 3mm;
+  padding: 6mm 9mm;
+  color: #fff;
+}
+.roi-band h3 {
+  color: #fff; font-size: 16pt; margin-bottom: 3mm; line-height: 1.15;
+}
+.roi-band p {
+  font-size: 9pt; color: rgba(255,255,255,.78); line-height: 1.55;
+  margin: 0; max-width: 152mm;
+}
+.roi-band strong { color: var(--g-light); font-weight: 700; }
+
+/* ==========================================================
+   UTILITIES
+   ========================================================== */
+.flex-fill { flex: 1; }
+.avoid-break { page-break-inside: avoid; break-inside: avoid; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- Video lightbox modal -->
+<div id="video-modal" class="video-modal" hidden>
+  <div class="video-modal__backdrop" data-close></div>
+  <div class="video-modal__frame">
+    <button type="button" class="video-modal__close" data-close aria-label="Close">×</button>
+    <iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+const D = JSON.parse(document.getElementById('proposal-data').textContent);
+
+const initials = (n) => n.split(/\s+/).map(w => w[0]).slice(0,2).join('').toUpperCase();
+
+const HEADER = (n, total) => `
+  <div class="page__header">
+    <div class="left">APG Software<span class="dot"></span>Confidential · prepared for ${D.doc.client}</div>
+    <div>${D.doc.title}</div>
+  </div>
+  <div class="page__footer">
+    <div>${D.doc.date} · apgsoftware.com</div>
+    <div class="num">${String(n).padStart(2,'0')} / ${String(total).padStart(2,'0')}</div>
+  </div>`;
+
+const TOTAL = 11;
+
+// ============================================================
+// PAGE 1 — COVER
+// ============================================================
+const Cover = () => `
+<section class="page page--dark cover" data-screen-label="01 Cover">
+  <div class="cover__brand-row">
+    <div class="cover__brand">
+      <img src="https://pub-66c549f8c8d44c16ab441b6668d7a12a.r2.dev/APG%20Logo%20Rounded.png" alt="APG">
+      <div class="cover__brand-name">APG Software</div>
+    </div>
+    <div class="cover__meta">
+      <div><strong>${D.doc.date}</strong></div>
+      <div>apgsoftware.com</div>
+      <div>${D.contactEmail}</div>
+    </div>
+  </div>
+
+  <div class="cover__center">
+    <span class="cover__eyebrow">${D.doc.title}</span>
+    <h1 class="cover__title">${D.doc.client}</h1>
+    <div class="cover__prepared">Prepared for <strong>${D.doc.contact}</strong></div>
+    <div class="cover__opener">${D.doc.opener}</div>
+  </div>
+
+  <div class="cover__bottom">
+    <div>Confidential · ${D.doc.client}</div>
+    <div class="right">01 / ${String(TOTAL).padStart(2,'0')}</div>
+  </div>
+  <div class="cover__accent"></div>
+</section>`;
+
+// ============================================================
+// PAGE 2 — WHAT WE HEARD
+// ============================================================
+const WhatWeHeard = () => {
+  if (D.showPages && D.showPages.findings === false) return '';
+  const findings = D.findings || [];
+  const tools = D.toolsMentioned || [];
+  const intro = findings.length === 1 ? 'One pattern surfaced from our conversation, straight from your team — no assumptions, no extrapolation.'
+    : `${findings.length} patterns surfaced from our conversation. Each comes straight from your team — no assumptions, no extrapolation.`;
+  return `
+<section class="page" data-screen-label="02 What we heard">
+  ${HEADER(2, TOTAL)}
+  <div style="margin-top:14mm">
+    <div class="section-head">
+      <span class="eyebrow">Discovery</span>
+      <h2>What we heard.</h2>
+      <p class="lead">${intro}</p>
+    </div>
+
+    <div class="findings findings--count-${findings.length}">
+      ${findings.map((f, i) => `
+        <div class="finding avoid-break">
+          <div class="finding__tag">
+            <span class="finding__num">${String(i+1).padStart(2,'0')}</span>
+            ${f.tag}
+          </div>
+          <div>
+            <h3>${f.title}</h3>
+            ${f.body ? `<p class="finding__body">${f.body}</p>` : ''}
+            ${f.quote ? `<div class="finding__quote">&ldquo;${f.quote}&rdquo;</div>` : ''}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    ${tools.length ? `
+      <div class="tools-row">
+        <span class="label">Tools mentioned</span>
+        ${tools.map(t => `<span class="chip">${t}</span>`).join('')}
+      </div>
+    ` : ''}
+  </div>
+</section>`;
+};
+
+// ============================================================
+// PAGE 3 — YOUR BIGGEST DRAIN
+// ============================================================
+const BiggestDrain = () => {
+  if (D.showPages && D.showPages.drain === false) return '';
+  const drain = D.biggestDrain;
+  if (!drain) return '';
+  const calc = drain.calc || [];
+  return `
+<section class="page" data-screen-label="03 Your biggest drain">
+  ${HEADER(3, TOTAL)}
+  <div style="margin-top:14mm">
+    <div class="section-head">
+      <span class="eyebrow eyebrow--green">Estimated operational waste</span>
+      <h2>Your biggest drain.</h2>
+      <p class="lead">The single largest leak we identified from our discovery, calculated against your stated headcount and rates.</p>
+    </div>
+
+    <div class="drain-card avoid-break">
+      <div class="drain-card__head">
+        <h3>${drain.title}</h3>
+        <span class="drain-card__badge">Quantified</span>
+      </div>
+
+      <div class="drain-grid">
+        <div class="drain-calc">
+          ${calc.map(r => `
+            <div class="drain-calc__row">
+              <div class="drain-calc__label">${r.label}</div>
+              <div class="drain-calc__val">${r.value}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="drain-total">
+          <div class="drain-total__label">Monthly cost</div>
+          <div class="drain-total__monthly">${drain.monthly}<span> /mo</span></div>
+          ${drain.annual ? `<div class="drain-total__annual">≈ <strong>${drain.annual}</strong> per year recoverable</div>` : ''}
+        </div>
+      </div>
+
+      ${drain.quote ? `<div class="drain-quote">&ldquo;${drain.quote}&rdquo;</div>` : ''}
+    </div>
+
+    ${drain.note ? `
+      <div class="drain-note">
+        <div><strong>${drain.note}</strong></div>
+      </div>
+    ` : ''}
+  </div>
+</section>`;
+};
+
+// ============================================================
+// PAGE 4 — DELIVERABLES
+// ============================================================
+const Deliverables = () => {
+  if (D.showPages && D.showPages.deliverables === false) return '';
+  const deliverables = D.deliverables || [];
+  return `
+<section class="page" data-screen-label="04 What the audit delivers">
+  ${HEADER(4, TOTAL)}
+  <div style="margin-top:14mm">
+    <div class="section-head">
+      <span class="eyebrow">The audit</span>
+      <h2>What the audit delivers.</h2>
+      ${D.deliverablesIntro ? `<p class="lead">${D.deliverablesIntro}</p>` : ''}
+    </div>
+
+    <div class="deliv-grid">
+      ${deliverables.map((d, i) => `
+        <article class="deliv avoid-break">
+          <span class="deliv__num">${String(i+1).padStart(2,'0')}</span>
+          <h4>${d.title}</h4>
+          <p class="deliv__body">${d.body}</p>
+          ${d.tag ? `<span class="deliv__tag">${d.tag}</span>` : ''}
+        </article>
+      `).join('')}
+    </div>
+  </div>
+</section>`;
+};
+
+// ============================================================
+// PAGE 5 — WHO YOU'RE WORKING WITH
+// ============================================================
+const Team = () => {
+  if (D.showPages && D.showPages.team === false) return '';
+  const team = D.team || [];
+  return `
+<section class="page" data-screen-label="05 Who you're working with">
+  ${HEADER(5, TOTAL)}
+  <div style="margin-top:14mm">
+    <div class="guarantee-band avoid-break" style="margin-bottom:10mm">
+      <div class="guarantee-band__amount">${D.guaranteeAmount}<span style="font-family:var(--font-b);font-size:11pt;color:rgba(255,255,255,.6);font-weight:500;letter-spacing:0;margin-left:1mm;">/mo</span></div>
+      <div>
+        <div class="guarantee-band__label">The guarantee</div>
+        <h3>${D.guaranteeAmount}/month in savings, or you pay nothing.</h3>
+        <p>If we don't find at least ${D.guaranteeAmount}/month in operational savings, you pay nothing — and you keep everything we find.</p>
+      </div>
+      <div class="guarantee-band__seal">MONEY<br>BACK</div>
+    </div>
+
+    <div class="section-head team-intro" style="margin-bottom:8mm">
+      <span class="eyebrow">The team</span>
+      <h2 style="font-size:24pt">Who you're working with.</h2>
+      ${D.teamIntro ? `<p class="lead">${D.teamIntro}</p>` : ''}
+    </div>
+
+    <div class="team-grid">
+      ${team.map(member => `
+        <article class="bio avoid-break">
+          <div class="bio__head">
+            <div class="bio__photo" data-initials="${member.initials || initials(member.name)}">
+              ${member.photoUrl ? `<img src="${member.photoUrl}" alt="" onerror="this.remove()">` : ''}
+            </div>
+            <div class="bio__text">
+              <div class="bio__name">${member.name}</div>
+              <div class="bio__role">${member.role}</div>
+            </div>
+          </div>
+          ${member.chips && member.chips.length ? `
+            <div class="bio__chips">
+              ${member.chips.map(c => `<span class="bio__chip ${c.green ? 'bio__chip--green' : ''}">${c.label}</span>`).join('')}
+            </div>
+          ` : ''}
+          ${member.body ? `<p class="bio__body">${member.body}</p>` : ''}
+          ${member.list && member.list.length ? `
+            <ul class="bio__list">
+              ${member.list.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+          ` : ''}
+        </article>
+      `).join('')}
+    </div>
+  </div>
+</section>`;
+};
+
+// ============================================================
+// PAGE 6 — PROOF (channels, numbers, speaking)
+// ============================================================
+const Proof = () => {
+  if (D.showPages && D.showPages.proof === false) return '';
+  const stats = D.proofStats || [];
+  const youtube = (D.social && D.social.youtube) || null;
+  const skool = (D.social && D.social.skool) || null;
+  const upwork = (D.social && D.social.upwork) || null;
+  const channels = [youtube, skool, upwork].filter(Boolean);
+  const speaking = D.speakingPhotos || [];
+  return `
+<section class="page" data-screen-label="06 Proof · channels">
+  ${HEADER(6, TOTAL)}
+  <div style="margin-top:14mm">
+    <div class="section-head">
+      <span class="eyebrow">Proof</span>
+      <h2>${D.proofTitle || 'Why us.'}</h2>
+    </div>
+
+    ${stats.length ? `
+      <div class="proof-stats">
+        ${stats.map(s => `
+          <div class="proof-stat">
+            <div class="proof-stat__v"><span>${s.value}</span></div>
+            <div class="proof-stat__l">${s.label}</div>
+          </div>
+        `).join('')}
+      </div>
+    ` : ''}
+
+    ${channels.length ? `
+      <div class="proof-channels avoid-break">
+        ${channels.map(c => `
+          <a class="proof-channel" href="${c.url}" target="_blank" rel="noopener">
+            <div class="proof-channel__shot">
+              <img src="${c.screenshotUrl}" alt="" onerror="this.style.display='none'">
+              ${c.playable ? '<div class="proof-channel__play"></div>' : ''}
+            </div>
+            <div class="proof-channel__meta">
+              <div>
+                <div class="proof-channel__name">${c.name}</div>
+                <div class="proof-channel__stats">${c.stats}</div>
+              </div>
+              <div class="proof-channel__cta">${c.cta || 'Visit'} &rarr;</div>
+            </div>
+          </a>
+        `).join('')}
+      </div>
+    ` : ''}
+
+    ${speaking.length ? `
+      <div class="speaking-grid avoid-break">
+        ${speaking.map(s => `
+          <div class="speaking-photo">
+            <img class="speaking-photo__img" src="${s.url}" alt="" onerror="this.style.display='none'">
+            <div class="speaking-photo__cap">${s.caption}</div>
+          </div>
+        `).join('')}
+      </div>
+    ` : ''}
+  </div>
+</section>`;
+};
+
+// ============================================================
+// PAGE 7 — TESTIMONIALS
+// ============================================================
+const Testimonials = () => {
+  if (D.showPages && D.showPages.proof === false) return '';
+  const testimonials = D.testimonials || [];
+  if (!testimonials.length) return '';
+  return `
+<section class="page" data-screen-label="07 Client testimonials">
+  ${HEADER(7, TOTAL)}
+  <div style="margin-top:14mm">
+    <div class="section-head testimonials-page-head">
+      <span class="eyebrow">Client words</span>
+      <h2>What clients say.</h2>
+    </div>
+
+    <div class="testimonials">
+      ${testimonials.map(t => {
+        const hasVideo = Object.prototype.hasOwnProperty.call(t, 'videoUrl');
+        const hasVideoUrl = hasVideo && t.videoUrl && t.videoUrl.trim();
+        const thumbUrl = t.videoThumbUrl || t.photoUrl;
+        const firstName = t.name.split(' ')[0];
+
+        // Big + video → 2-col layout with thumbnail
+        if (t.big && hasVideoUrl && thumbUrl) {
+          return `
+        <article class="testimonial avoid-break testimonial--big testimonial--video">
+          <div class="testimonial__text-col">
+            <div class="testimonial__stars">★★★★★</div>
+            <div class="testimonial__quote">&ldquo;${t.quote}&rdquo;</div>
+            <div class="testimonial__by">
+              ${t.photoUrl
+                ? `<img class="testimonial__photo" src="${t.photoUrl}" alt="" onerror="this.outerHTML='<div class=&quot;testimonial__initials&quot;>${initials(t.name)}</div>'">`
+                : `<div class="testimonial__initials">${initials(t.name)}</div>`}
+              <div>
+                <div class="testimonial__name">${t.name}</div>
+                <div class="testimonial__role">${t.role}</div>
+              </div>
+            </div>
+          </div>
+          <button class="testimonial__video-thumb" type="button" data-video-url="${t.videoUrl}" aria-label="Watch ${firstName}'s testimonial">
+            <img src="${thumbUrl}" alt="" onerror="this.style.display='none'">
+            <span class="play"></span>
+            <span class="cap"><span>Watch ${firstName}'s testimonial</span></span>
+          </button>
+        </article>`;
+        }
+
+        // Regular layout (with optional video button or placeholder)
+        const videoNode = !hasVideo ? '' :
+          (hasVideoUrl
+            ? `<button class="testimonial__video-btn" type="button" data-video-url="${t.videoUrl}"><span class="ico">▶</span>Watch ${firstName}'s testimonial</button>`
+            : `<span class="testimonial__video-placeholder">Paste ${firstName}'s video URL in testimonials[].videoUrl</span>`);
+        return `
+        <article class="testimonial avoid-break ${t.big ? 'testimonial--big' : ''}">
+          <div class="testimonial__stars">★★★★★</div>
+          <div class="testimonial__quote">&ldquo;${t.quote}&rdquo;</div>
+          <div class="testimonial__by">
+            ${t.photoUrl
+              ? `<img class="testimonial__photo" src="${t.photoUrl}" alt="" onerror="this.outerHTML='<div class=&quot;testimonial__initials&quot;>${initials(t.name)}</div>'">`
+              : `<div class="testimonial__initials">${initials(t.name)}</div>`}
+            <div>
+              <div class="testimonial__name">${t.name}</div>
+              <div class="testimonial__role">${t.role}</div>
+            </div>
+          </div>
+          ${videoNode ? `<div class="testimonial__video-row">${videoNode}</div>` : ''}
+        </article>`;
+      }).join('')}
+    </div>
+
+  </div>
+</section>`;
+};
+
+// ============================================================
+// PAGE 7 — SEE THE DELIVERABLE (portal mock)
+// ============================================================
+const SeeDeliverable = () => {
+  if (D.showPages && D.showPages.demoPortal === false) return '';
+  const p = D.demoPortal || {};
+  const urlParts = (p.url || '').split('/');
+  const urlHost = urlParts[0] || '';
+  const urlPath = urlParts.slice(1).join('/');
+  return `
+<section class="page" data-screen-label="08 See the deliverable">
+  ${HEADER(8, TOTAL)}
+  <div style="margin-top:14mm">
+    <div class="section-head">
+      <span class="eyebrow">Live example</span>
+      <h2>See the deliverable.</h2>
+      <p class="lead">Every audit is delivered as a private portal — a living document your team can reference, share internally, and use to drive decisions. Here's a live example built for a home-care business.</p>
+    </div>
+
+    <div class="portal-frame avoid-break">
+      <div class="portal-bar">
+        <div class="portal-bar__dots">
+          <span class="portal-bar__dot"></span>
+          <span class="portal-bar__dot"></span>
+          <span class="portal-bar__dot"></span>
+        </div>
+        <div class="portal-bar__url">${urlHost}/<strong>${urlPath}</strong></div>
+        <div style="width:18mm"></div>
+      </div>
+      <div class="portal-body">
+        <aside class="portal-side">
+          <div class="portal-side__brand">
+            <img src="https://pub-66c549f8c8d44c16ab441b6668d7a12a.r2.dev/APG%20Logo%20Rounded.png" alt="">
+            <span>APG Portal</span>
+          </div>
+          <div class="portal-side__client">Client</div>
+          <div class="portal-side__client-name">${(p.clientName || '').replace(/\n/g, '<br>')}</div>
+          <ul class="portal-side__nav">
+            ${(p.navItems || []).map((n, i) => `<li class="${i === 0 ? 'active' : ''}">${n}</li>`).join('')}
+          </ul>
+        </aside>
+        <div class="portal-main">
+          <div class="portal-main__head">
+            <div>
+              <div class="portal-main__title">${p.stage || ''}</div>
+              <div class="portal-main__sub">${p.stageSub || ''}</div>
+            </div>
+            <span class="portal-main__pill">Live</span>
+          </div>
+
+          <div class="portal-flow">
+            ${(p.flowLabels || []).map((l, i) => `
+              <div class="portal-flow__step">
+                <span class="portal-flow__n">${String(i+1).padStart(2,'0')}</span>
+                <span class="portal-flow__l">${l}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="portal-findings">
+            ${(p.findings || []).map(f => `
+              <div class="portal-finding">
+                <div class="portal-finding__amt">${f.amount}</div>
+                <div class="portal-finding__l">${f.label}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="portal-includes avoid-break">
+      <div>
+        <div class="portal-inc__label">Includes</div>
+        <div class="portal-inc__value">Process map &middot; Findings &middot; Waste report</div>
+      </div>
+      <div>
+        <div class="portal-inc__label">Also includes</div>
+        <div class="portal-inc__value">Priority matrix &middot; Tech stack audit</div>
+      </div>
+      <a class="portal-cta" href="https://${p.url || ''}" target="_blank" rel="noopener">
+        View the live portal
+        <span class="portal-cta__arrow">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>`;
+};
+
+// ============================================================
+// PAGE 9 — WHAT HAPPENS AFTER (roadmap + investment)
+// ============================================================
+const Roadmap = () => {
+  if (D.showPages && D.showPages.roadmap === false) return '';
+  return `
+<section class="page" data-screen-label="09 What happens after">
+  ${HEADER(9, TOTAL)}
+  <div style="margin-top:14mm">
+    <div class="section-head" style="margin-bottom:7mm">
+      <span class="eyebrow eyebrow--green">After the audit · Your roadmap</span>
+      <h2>What happens after.</h2>
+      <p class="lead">The audit ends with a ranked roadmap — every opportunity ordered by return. Then we build, highest-ROI first. There are five ways we deliver:</p>
+    </div>
+
+    <div class="roadmap-menu avoid-break">
+      <div class="path-row">
+        <div class="path-row__num">01</div>
+        <div><div class="path-row__name">Plugins</div><div class="path-row__desc">Cowork plugins that put a repeatable workflow on autopilot — drafting, triage, reporting, research.</div></div>
+        <div class="path-row__price">$6,000–$20,000<span class="path-row__rnd">~$3,390–$11,300 after R&amp;D</span><span>per plugin</span></div>
+      </div>
+      <div class="path-row">
+        <div class="path-row__num">02</div>
+        <div><div class="path-row__name">Automations</div><div class="path-row__desc">Wire the tools you already run together so data and tasks move between them with no one touching them.</div></div>
+        <div class="path-row__price">$2,000–$10,000<span class="path-row__rnd">~$1,130–$5,650 after R&amp;D</span><span>per automation</span></div>
+      </div>
+      <div class="path-row">
+        <div class="path-row__num">03</div>
+        <div><div class="path-row__name">Data migration</div><div class="path-row__desc">Move, clean and restructure your data into the new systems. Scope depends entirely on the source.</div></div>
+        <div class="path-row__price">Scoped<span>per project</span></div>
+      </div>
+      <div class="path-row">
+        <div class="path-row__num">04</div>
+        <div><div class="path-row__name">Workshops &amp; training</div><div class="path-row__desc">On-site training to get your team confidently running the new systems themselves — hands-on, unlimited staff.</div></div>
+        <div class="path-row__price">Custom<span>on-site</span></div>
+      </div>
+      <div class="path-row">
+        <div class="path-row__num">05</div>
+        <div><div class="path-row__name">Custom builds</div><div class="path-row__desc">Bespoke platforms and AI systems when off-the-shelf won't do. We only take these on when the ROI is clear.</div></div>
+        <div class="path-row__price">$20,000–$150,000<span class="path-row__rnd">~$11,300–$84,750 after R&amp;D</span><span>ROI-gated</span></div>
+      </div>
+    </div>
+
+    <p class="roadmap-note">Most clients start with <strong>a plugin or two and a handful of automations</strong>, then expand as each one proves itself. All figures are indicative and ex GST; your exact scope is confirmed before any build begins. The effective price reflects the <strong>43.5% R&amp;D refund</strong> — see the next page.</p>
+
+    <div class="roi-band avoid-break">
+      <h3>If it won't pay for itself, we don't build it.</h3>
+      <p>Every build is scoped to return its cost within <strong>12 months — often inside 3 to 6</strong>. And because almost everything we build is custom software, the <strong>R&amp;D Tax Incentive can fund a large share of it</strong> — which is how the real cost lands well below the sticker price. Here's how that works.</p>
+    </div>
+  </div>
+</section>`;
+};
+
+// ============================================================
+// PAGE 10 — R&D TAX INCENTIVE (how the build is funded)
+// ============================================================
+const RnDIncentive = () => {
+  if (D.showPages && D.showPages.rndIncentive === false) return '';
+  return `
+<section class="page" data-screen-label="10 R&D tax incentive">
+  ${HEADER(10, TOTAL)}
+  <div style="margin-top:14mm">
+    <div class="section-head" style="margin-bottom:7mm">
+      <span class="eyebrow eyebrow--green">How it's funded · R&amp;D Tax Incentive</span>
+      <h2>Most of the build comes back.</h2>
+      <p class="lead">The plugins, automations and custom systems we build are custom software development — exactly what the Australian Government's R&amp;D Tax Incentive was built to fund. Eligible companies claim a large share of the cost straight back.</p>
+    </div>
+
+    <div class="rnd-headline avoid-break">
+      <div class="rnd-headline__pct">48.5%</div>
+      <div>
+        <div class="rnd-headline__title">Up to 48.5% of your build cost, back as a refundable tax offset.</div>
+        <p class="rnd-headline__body">Eligible Australian companies claim the R&amp;D Tax Incentive as a refundable offset worth their company tax rate plus 18.5% — 43.5% for most businesses, and up to 48.5% on the 30% company rate. In a tax-loss position, it's refunded to you as cash.</p>
+      </div>
+    </div>
+
+    <div class="rnd-cols">
+      <div class="rnd-table avoid-break">
+        <div class="rnd-row rnd-row--head">
+          <div class="rnd-row__build">Eligible build spend</div>
+          <div class="rnd-row__quoted">Quoted</div>
+          <div class="rnd-row__eff">After offset</div>
+        </div>
+        <div class="rnd-row">
+          <div class="rnd-row__build">Plugin &amp; automation bundle</div>
+          <div class="rnd-row__quoted">$6,000</div>
+          <div class="rnd-row__eff">~$3,390</div>
+        </div>
+        <div class="rnd-row">
+          <div class="rnd-row__build">Larger system</div>
+          <div class="rnd-row__quoted">$20,000</div>
+          <div class="rnd-row__eff">~$11,300</div>
+        </div>
+        <div class="rnd-row">
+          <div class="rnd-row__build">Custom platform</div>
+          <div class="rnd-row__quoted">$150,000</div>
+          <div class="rnd-row__eff">~$84,750</div>
+        </div>
+      </div>
+
+      <div class="rnd-criteria avoid-break">
+        <div class="rnd-cap">Do you qualify?</div>
+        <div class="rnd-crit"><div class="rnd-crit__tick">✓</div><div class="rnd-crit__txt"><strong>Australian company</strong> with aggregated turnover under $20M.</div></div>
+        <div class="rnd-crit"><div class="rnd-crit__tick">✓</div><div class="rnd-crit__txt"><strong>$20,000+</strong> of eligible R&amp;D spend in the year.</div></div>
+        <div class="rnd-crit"><div class="rnd-crit__tick">✓</div><div class="rnd-crit__txt"><strong>Genuine technical work</strong> — new automation, AI or integration logic, not off-the-shelf setup.</div></div>
+        <div class="rnd-crit"><div class="rnd-crit__tick">✓</div><div class="rnd-crit__txt"><strong>Registered with AusIndustry</strong> before you claim — we'll point you to a specialist who handles it end to end.</div></div>
+      </div>
+    </div>
+
+    <p class="rnd-disclaimer">Effective costs use the 43.5% refundable offset (25% company tax rate) and are illustrative, ex GST. The offset applies to eligible custom software development — routine data migration and training may not qualify. The R&amp;D Tax Incentive is a Government program jointly administered by AusIndustry and the ATO; eligibility is self-assessed and depends on your circumstances. This is not tax advice — we'll connect you with a registered R&amp;D specialist to confirm what you can claim. From 1 July 2028 the program expands: the refundable-offset turnover threshold rises to $50M and the offset on core R&amp;D activities increases.</p>
+  </div>
+</section>`;
+};
+
+// ============================================================
+// PAGE 11 — NEXT STEP
+// ============================================================
+const NextStep = () => {
+  if (D.showPages && D.showPages.nextStep === false) return '';
+  return `
+<section class="page" data-screen-label="11 Next step">
+  ${HEADER(11, TOTAL)}
+  <div style="margin-top:14mm">
+    <div class="section-head">
+      <span class="eyebrow">Next step</span>
+      <h2>Lock it in.</h2>
+      <p class="lead">Based on what we discussed, here's what the engagement looks like.</p>
+    </div>
+
+    <div class="price-box avoid-break">
+      <div class="price-box__head">
+        <div>
+          <div class="price-box__title">Operational Audit</div>
+          <div class="price-box__amount">${D.price}</div>
+          <div class="price-box__currency">${D.currency}</div>
+        </div>
+        <div class="price-box__includes" style="max-width:78mm">
+          <span class="lbl">What's included</span>
+          <p>Full process mapping across all departments, stakeholder interviews, tool-by-tool assessment, waste quantification, priority matrix, and strategic recommendations — all delivered in a private portal for your team.</p>
+        </div>
+      </div>
+
+      <div class="price-guarantee">
+        <div class="price-guarantee__icon">✓</div>
+        <div>
+          <div class="price-guarantee__title">${D.guaranteeAmount}/month in savings, guaranteed.</div>
+          <p class="price-guarantee__body">If we don't find at least ${D.guaranteeAmount}/month in operational savings, you pay nothing — and you keep everything we find.</p>
+        </div>
+      </div>
+
+      <div class="cta-block">
+        <div>
+          <h3>Ready when you are.</h3>
+          <p>Book a kickoff slot directly, or reply to the email I sent you and we'll get it locked in.</p>
+          <div class="url" style="margin-top:3mm">${D.bookingUrl}</div>
+        </div>
+        <a class="cta-button" href="https://${D.bookingUrl}">Book kickoff →</a>
+      </div>
+    </div>
+
+    <div class="business-info">
+      <div>
+        <strong>${D.legalEntity || 'APG Software Solutions Pty Ltd'}</strong><br>
+        ${D.abn ? `ABN ${D.abn}` : ''}${D.abn && D.address ? ' · ' : ''}${D.address || ''}
+      </div>
+      <div style="text-align:right">
+        ${D.contactEmail}<br>
+        apgsoftware.com
+      </div>
+    </div>
+  </div>
+</section>`;
+};
+
+// ============================================================
+// RENDER
+// ============================================================
+document.getElementById('root').innerHTML = [
+  Cover(),
+  WhatWeHeard(),
+  BiggestDrain(),
+  Deliverables(),
+  Team(),
+  Proof(),
+  Testimonials(),
+  SeeDeliverable(),
+  Roadmap(),
+  RnDIncentive(),
+  NextStep()
+].filter(Boolean).join('\n');
+
+// ============================================================
+// VIDEO LIGHTBOX
+// ============================================================
+(function () {
+  const modal = document.getElementById('video-modal');
+  if (!modal) return;
+  const iframe = modal.querySelector('iframe');
+
+  function open(url) {
+    if (!url) return;
+    // Cloudflare Stream supports ?autoplay=true&muted=false
+    const sep = url.includes('?') ? '&' : '?';
+    iframe.src = url + sep + 'autoplay=true';
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    iframe.src = '';
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-video-url]');
+    if (trigger) {
+      e.preventDefault();
+      open(trigger.getAttribute('data-video-url'));
+      return;
+    }
+    if (e.target.closest('[data-close]')) {
+      close();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) close();
+  });
+})();
+</script>
+</body>
+</html>

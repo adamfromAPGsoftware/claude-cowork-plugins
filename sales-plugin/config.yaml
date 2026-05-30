@@ -1,0 +1,151 @@
+# APG Sales Plugin — Configuration
+#
+# This file is the single source of truth for business-level config (company, consultant, CRM).
+# Pricing and guarantee: ${CLAUDE_PLUGIN_ROOT}/context/pricing/apg-pricing.md
+# Nurture cadence and skeletons: data/sequences.yaml
+
+# ─── COMPANY ────────────────────────────────────────────────────────────────
+company:
+  name: "APG Software"
+  legal_name: "APG Software Solutions Pty Ltd"  # Used in contracts and MSA/SOW templates
+  website: "https://apgsoftware.com"
+  email: "hello@apgsoftware.com"             # Reply-to for follow-up and nurture emails
+  abn_or_tax_id: ""                         # Country-agnostic — ABN, EIN, VAT number, etc.
+  address: ""                               # Used in contract footers
+
+# ─── CONSULTANT ─────────────────────────────────────────────────────────────
+consultant:
+  name: "Adam"                              # First name — used in email sign-offs
+  title: "Founder, APG Software"
+  credentials:
+    - "Top 1% Expert-Vetted on Upwork"
+    - "300+ projects delivered"
+    - "200,000+ YouTube views teaching AI"
+    - "300+ paying members in AI Builders Hub (Skool)"
+  # Social proof — each entry has a label and URL. Add/remove freely.
+  social_proof:
+    profile_urls:
+      - label: "Upwork"
+        url: "https://www.upwork.com/freelancers/adamgoodyer"
+      - label: "YouTube"
+        url: "https://www.youtube.com/@AdamGoodyer"
+      - label: "Community"
+        url: "https://www.skool.com/ai-builders-hub"
+      - label: "LinkedIn"
+        url: "https://www.linkedin.com/in/adam-goodyer/"
+      - label: "Trustpilot"
+        url: "https://www.trustpilot.com/review/apgsoftware.com"
+    # Stats — kept current, used in nurture emails and close pages
+    stats:
+      - label: "Projects completed"
+        value: "300+"
+      - label: "Upwork reviews"
+        value: "50 five-star"
+      - label: "Upwork profile"
+        value: "100% Job Success · Expert-Vetted · $100K+"
+      - label: "YouTube"
+        value: "5.48K subscribers · 84 videos"
+      - label: "Community"
+        value: "339 members · AI Builders Hub"
+      - label: "Trustpilot"
+        value: "Rated Excellent"
+    # Main intro/VSL video — used on the close page hero
+    vsl_video_url: "https://customer-96dey70a994gv78z.cloudflarestream.com/3afab9f224e4ed1080e969346c85aa1c/iframe"
+
+  # Testimonials — text reviews. industry_match helps AI pick the most relevant one.
+  # Replace these placeholders with your own. video_url is the Cloudflare Stream
+  # iframe URL for that person's video testimonial (optional).
+  testimonials:
+    - author: "[Client name]"
+      company: "[Their company]"
+      role: "[Their role]"
+      industry: "marketing-agency"
+      quote: "[Short client testimonial — one or two sentences.]"
+      video_url: ""
+    - author: "[Client name]"
+      company: "[Their company]"
+      role: "[Their role]"
+      industry: "professional-services"
+      quote: "[Short client testimonial — one or two sentences.]"
+      video_url: ""
+    - author: "[Client name]"
+      company: "[Their company]"
+      role: "[Their role]"
+      industry: "other"
+      quote: "[Short client testimonial — one or two sentences.]"
+      video_url: ""
+
+  # Case studies — video testimonials with context. industry_match used for email personalisation.
+  case_studies:
+    - name: "[Client name]"
+      company: "[Their company]"
+      industry: "home-services"
+      summary: "[Two or three sentences on the problem, what you did, and the outcome.]"
+      result: "[Headline result]"
+      video_url: ""
+    - name: "[Client name]"
+      company: "[Their company]"
+      industry: "marketing-agency"
+      summary: "[Two or three sentences on the problem, what you did, and the outcome.]"
+      result: "[Headline result]"
+      video_url: ""
+
+# ─── TELEPHONY ───────────────────────────────────────────────────────────────
+# Click-to-call configuration for /sales:call-lead
+# Each line has a Twilio caller-ID number and the mobile that rings first (bridge_to).
+# Add multiple lines for different consultants or number types.
+# default_line must match the id of one of the lines below.
+telephony:
+  default_line: "primary"
+  twiml_bridge_url: ""              # URL of your TwiML bridge endpoint (e.g. a Cloudflare Worker you host)
+  lines:
+    - id: "primary"
+      label: "Primary line"
+      twilio_from: ""               # Your Twilio number — shows as caller ID to the lead (E.164, e.g. +61400000000)
+      bridge_to: ""                 # Your mobile — this rings first (E.164)
+
+# ─── SALES DEFAULTS ──────────────────────────────────────────────────────────
+sales:
+  # Fallback hourly rate used in waste calculations when client data is unavailable
+  default_hourly_rate: 50
+  discovery_call_duration_minutes: 30
+  timezone: "Australia/Brisbane"
+
+# ─── INDUSTRIES ──────────────────────────────────────────────────────────────
+# Free-form list — define what's relevant to your business.
+# Used for tagging leads, matching case studies, and calibrating email tone.
+industries:
+  - ndis
+  - home-services
+  - construction
+  - real-estate
+  - trades
+  - professional-services
+  - architecture
+  - other
+
+# ─── DATA SOURCE ──────────────────────────────────────────────────────────────
+# The CRM (Supabase via HTTP MCP at your-crm.example.com/api/mcp) is the single
+# source of truth for leads and communication history. Skills query it live via
+# MCP tools — no local cache, no sync scripts.
+#
+# Nurture cadence and skeletons: data/sequences.yaml
+data_source:
+  driver: "crm"
+
+# ─── PATHS ───────────────────────────────────────────────────────────────────
+# Auto-detected for monorepo users — leave all blank.
+# Standalone users (plugin installed without the full APG repo): configure
+# clients_dir and env_file at minimum. Run /sales:0-setup to set these up
+# interactively.
+#
+# Detection logic: if this plugin's parent directory contains a clients/ folder
+# or other APG plugins, monorepo mode is assumed and paths are derived from
+# there. Otherwise standalone mode applies and paths default to subdirectories
+# inside this plugin folder.
+paths:
+  env_file: ""              # Path to .env file (default: auto-detect from parent or plugin root)
+  clients_dir: ""           # Absolute path to client folders. Run /sales:0-setup to configure.
+  brand_voice: ""           # Optional override; defaults to this plugin's context/brand/brand-voice.md
+  social_proof: ""          # Optional override; defaults to this plugin's context/brand/social-proof.yaml
+  pipeline_config: ""       # Optional override; defaults to this plugin's context/pipeline/apg-pipeline.md

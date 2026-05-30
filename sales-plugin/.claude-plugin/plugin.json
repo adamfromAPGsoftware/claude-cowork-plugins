@@ -1,31 +1,29 @@
 {
   "name": "sales",
-  "description": "Sales Pipeline — sync leads from Gmail/SMS/Fathom, classify, draft personalised outreach, and send via a local Kanban UI backed by Google Sheets",
-  "version": "3.1.0",
+  "description": "APG Sales Pipeline — classify active leads, draft personalised outreach, and send approved follow-ups. CRM (Supabase) is the single source of truth. No Google Sheets.",
   "author": {
-    "name": "{YOUR_NAME}",
-    "url": "https://{YOUR_DOMAIN}"
+    "name": "Adam Goodyer",
+    "url": "https://apgsoftware.com"
   },
   "keywords": [
     "sales",
     "nurture",
-    "lead"
+    "lead",
+    "apg"
   ],
   "commands": [
-    "./commands/setup.md",
-    "./commands/new-offer.md",
     "./commands/build-nurture-playbook.md",
-    "./commands/sync.md",
     "./commands/classify.md",
     "./commands/draft.md",
     "./commands/send.md",
-    "./commands/launch.md",
     "./commands/call-lead.md",
-    "./commands/kanban.md"
+    "./commands/close.md"
   ],
   "agents": [
-    "./agents/0-setup.md",
-    "./agents/1-sales.md"
+    "./agents/1-sales.md",
+    "./agents/2-closer.md",
+    "./agents/3-reengage.md"
   ],
-  "skills": "./skills/"
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
 }

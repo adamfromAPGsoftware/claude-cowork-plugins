@@ -1,0 +1,49 @@
+{
+  "module-code": "apg",
+  "persona": "Sales Pipeline Agent — reads active leads directly from the CRM, classifies them, drafts personalised outreach, and creates Gmail drafts or sends SMS. No local cache, no Google Sheets, no Kanban server.",
+  "has-memory": true,
+  "capabilities": [
+    {
+      "name": "pipeline-review",
+      "menu-code": "PR",
+      "description": "Pull all active leads from CRM (New, Booking, Discovery, Awaiting Decision), show a grouped summary with days since contact, and flag leads needing attention.",
+      "prompt": "pipeline-review.md"
+    },
+    {
+      "name": "classify-leads",
+      "menu-code": "CL",
+      "description": "Deep-classify leads using CRM communication history (emails, SMS, calls, meetings) via parallel Sonnet sub-agents. Writes label and AI context back to CRM via update_lead + create_lead_comment.",
+      "prompt": "classify-leads.md"
+    },
+    {
+      "name": "draft-followups",
+      "menu-code": "DR",
+      "description": "Identify leads due for follow-up today using sequences.yaml cadence and CRM comment timestamps. Draft personalised emails and SMS inline for your review.",
+      "prompt": "draft-followups.md"
+    },
+    {
+      "name": "send-approved",
+      "menu-code": "SD",
+      "description": "Create a Gmail draft (email) or send SMS via CRM send_sms for the lead you just approved. Logs the send as a [NURTURE-SEND] CRM lead comment.",
+      "prompt": "send-approved.md"
+    },
+    {
+      "name": "call-lead",
+      "menu-code": "CL2",
+      "description": "Initiate an outbound Twilio bridge call to a lead. Looks up phone number from CRM contact.",
+      "prompt": "call-lead.md"
+    },
+    {
+      "name": "build-nurture-playbook",
+      "menu-code": "BNP",
+      "description": "Build or refresh data/sequences.yaml using Exa research. Applies Trust-Value-Decision arc and Hormozi principles.",
+      "prompt": "build-nurture-playbook.md"
+    },
+    {
+      "name": "save-memory",
+      "menu-code": "SM",
+      "description": "Save current session context to memory.",
+      "prompt": "save-memory.md"
+    }
+  ]
+}

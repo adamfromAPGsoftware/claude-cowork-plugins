@@ -1,0 +1,201 @@
+# Central Social Proof — APG Software
+#
+# Single source of truth for all social proof assets across sales, marketing, audit, and nurture.
+# Referenced as: {project-root}/context/brand/social-proof.yaml
+# Loaded on-demand — see context/manifest.yaml for triggers.
+#
+# Stats marked with TODO need verification against live dashboards before updating marketing material.
+
+version: 1
+
+# ─── MEDIA ASSETS ─────────────────────────────────────────────────────────────
+
+media_assets:
+  cloudflare_stream_customer: "96dey70a994gv78z"
+  r2_public_bucket: "pub-66c549f8c8d44c16ab441b6668d7a12a.r2.dev"
+
+  # Cloudflare Stream video IDs — use as iframes:
+  # https://customer-{cloudflare_stream_customer}.cloudflarestream.com/{video_id}/iframe
+  videos:
+    adam_vsl: "3afab9f224e4ed1080e969346c85aa1c"         # Founder intro / VSL
+    # Add your own client video testimonials below (Cloudflare Stream video IDs):
+    # testimonial_1: "<your_stream_video_id>"
+    # testimonial_2: "<your_stream_video_id>"
+
+  # Other video assets (not Cloudflare Stream)
+  other_videos:
+    founder_intro_mp4: "https://pub-80dc93d36e40439985eb519b51227185.r2.dev/adam_upwork.mp4"
+
+  # Thumbnails and avatars — relative to r2_public_bucket. Add your own as needed.
+  thumbnails: {}
+
+  # Screenshots / portfolio proof images — relative to r2_public_bucket
+  screenshots:
+    youtube_channel: "Adam%20Goodyer%20Youtube%20Channel%20Screenshot.png"
+    upwork_profile: "Adam%20Upwork%20Screenshot.png"
+    skool: "Skool%20Screenshot.png"
+    upwork_reviews_collage: "upwork_reviews_collage.png"
+    pat_upwork: "pat_upwork_profile_.jpeg"
+    portugal_pod: "Adam%20Portugal%20Pod.png"
+    africa_ai: "Adam%20Africa%20AI.JPEG"
+
+# ─── PROFILE URLS ─────────────────────────────────────────────────────────────
+
+profile_urls:
+  - label: "Upwork"
+    url: "https://www.upwork.com/freelancers/adamgoodyer"
+    best_for: "Credibility — trades, services, SME industries"
+  - label: "YouTube"
+    url: "https://www.youtube.com/@AdamGoodyer"
+    best_for: "Tech-curious founders, corporate leads"
+  - label: "Skool"
+    url: "https://www.skool.com/ai-builders-hub"
+    best_for: "AI / software-adjacent prospects"
+  - label: "LinkedIn"
+    url: "https://www.linkedin.com/in/adam-goodyer/"
+    best_for: "Corporate, professional services, B2B"
+  - label: "LinkedIn_Patrick"
+    url: "https://www.linkedin.com/in/patrick-goodyer/"
+    best_for: "Co-founder credibility"
+  - label: "Trustpilot"
+    url: "https://www.trustpilot.com/review/apgsoftware.com"
+    best_for: "Any — risk-averse or sceptical prospects"
+  - label: "n8n Podcast"
+    url: "https://www.youtube.com/watch?v=OrV7SZrxufk&t=370s"
+    best_for: "n8n / automation / workflow prospects — strong credibility signal for anyone using or evaluating n8n"
+
+# ─── STATS ────────────────────────────────────────────────────────────────────
+# RECONCILED — single authoritative values. Notes where drift existed between configs/templates.
+
+stats:
+  - label: "Projects delivered"
+    value: "300+"
+    # Note: marketing LP said "60+" — that was wrong, use this.
+  - label: "Upwork status"
+    value: "Expert-Vetted · Top 1% · 100% Job Success"
+  - label: "Upwork 5-star reviews"
+    value: "50+"
+  - label: "YouTube subscribers"
+    value: "5,500+"
+    # TODO: verify against live channel — LP had 6,000+, config had 5.48K
+  - label: "YouTube total views"
+    value: "200,000+"
+  - label: "Skool members"
+    value: "339"
+    # TODO: verify against live community — LP had 400+, marketing config had 330+
+  - label: "Trustpilot rating"
+    value: "Excellent"
+  - label: "Podcast reach (Portugal Pod)"
+    value: "800K+"
+  - label: "Africa AI Summit audience"
+    value: "3.5M+"
+  - label: "n8n podcast appearance"
+    value: "Featured on n8n's official YouTube channel"
+
+# ─── TESTIMONIALS ─────────────────────────────────────────────────────────────
+# industry_match is used by agents to pick the most relevant testimonial for a prospect.
+# video_url = Cloudflare Stream iframe (full URL). Leave blank if no video.
+# photo = r2.dev path (relative to r2_public_bucket).
+
+# Replace these placeholders with your own client testimonials. Keep the id/industry
+# tags so industry_match (below) can resolve the most relevant one per prospect.
+testimonials:
+  - id: testimonial_1
+    author: "[Client name]"
+    company: "[Their company]"
+    role: "[Their role]"
+    industry: "marketing-agency"
+    quote: "[Short client testimonial — one or two sentences.]"
+    photo: ""          # filename relative to r2_public_bucket, or full URL
+    linkedin: ""
+    video_url: ""      # Cloudflare Stream iframe URL, or leave blank
+
+  - id: testimonial_2
+    author: "[Client name]"
+    company: "[Their company]"
+    role: "[Their role]"
+    industry: "professional-services"
+    quote: "[Short client testimonial — one or two sentences.]"
+    photo: ""
+    linkedin: ""
+    video_url: ""
+
+  - id: testimonial_3
+    author: "[Client name]"
+    company: "[Their company]"
+    role: "[Their role]"
+    industry: "construction"
+    quote: "[Short client testimonial — one or two sentences.]"
+    photo: ""
+    linkedin: ""
+    video_url: ""
+
+  - id: testimonial_4
+    author: "[Client name]"
+    company: "[Their company]"
+    role: "[Their role]"
+    industry: "real-estate"
+    quote: "[Short client testimonial — one or two sentences.]"
+    photo: ""
+    linkedin: ""
+    video_url: ""
+
+  - id: testimonial_5
+    author: "[Client name]"
+    company: "[Their company]"
+    role: "[Their role]"
+    industry: "other"
+    quote: "[Short client testimonial — one or two sentences.]"
+    photo: ""
+    linkedin: ""
+    video_url: ""
+
+# ─── CASE STUDIES ─────────────────────────────────────────────────────────────
+# Video case studies — richer than testimonials. Best used in N2 nurture emails.
+
+# Replace these placeholders with your own video case studies.
+case_studies:
+  - id: case_study_1
+    name: "[Client name]"
+    company: "[Their company]"
+    industry: "home-services"
+    summary: "[Two or three sentences on the problem, what you did, and the outcome.]"
+    result: "[Headline result]"
+    best_for: "Home services, trades, field-based businesses"
+    video_url: ""      # Cloudflare Stream iframe URL, or leave blank
+
+  - id: case_study_2
+    name: "[Client name]"
+    company: "[Their company]"
+    industry: "marketing-agency"
+    summary: "[Two or three sentences on the problem, what you did, and the outcome.]"
+    result: "[Headline result]"
+    best_for: "Marketing agencies, SaaS, AI/tech, product companies"
+    video_url: ""
+
+  - id: case_study_3
+    name: "[Client name]"
+    company: "[Their company]"
+    industry: "professional-services"
+    summary: "[Two or three sentences on the problem, what you did, and the outcome.]"
+    result: "[Headline result]"
+    best_for: "Agencies, software teams, ongoing tech partnerships, corporate / professional services"
+    video_url: ""
+
+# ─── INDUSTRY MATCH GUIDE ─────────────────────────────────────────────────────
+# When the prospect's industry is known, pick the closest match.
+# Agents: read industry from audit-data.json → industry_tag or leads.json → research.industry
+
+industry_match:
+  home-services:         { case_study: "case_study_1", testimonial: "testimonial_5" }
+  trades:                { case_study: "case_study_1", testimonial: "testimonial_3" }
+  construction:          { case_study: "case_study_1", testimonial: "testimonial_3" }
+  marketing-agency:      { case_study: "case_study_2", testimonial: "testimonial_1" }
+  saas:                  { case_study: "case_study_2", testimonial: "testimonial_2" }
+  ai-tech:               { case_study: "case_study_2", testimonial: "testimonial_2" }
+  professional-services: { case_study: "case_study_3", testimonial: "testimonial_2" }
+  consulting:            { case_study: "case_study_3", testimonial: "testimonial_2" }
+  real-estate:           { case_study: "case_study_2", testimonial: "testimonial_4" }
+  ndis:                  { case_study: "case_study_1", testimonial: "testimonial_5" }
+  corporate:             { case_study: "case_study_3", testimonial: "testimonial_2" }
+  other:                 { case_study: "case_study_2", testimonial: "testimonial_1" }

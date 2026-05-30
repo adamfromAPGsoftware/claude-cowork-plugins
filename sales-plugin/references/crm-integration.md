@@ -1,6 +1,6 @@
 # CRM Integration Reference
 
-Shared reference for all skills that interact with the {YOUR_CRM} via MCP tools (`mcp__claude_ai_APG_CRM__*`).
+Shared reference for all APG skills that interact with the APG CRM via MCP tools (`mcp__claude_ai_APG_CRM__*`).
 
 ---
 
@@ -57,7 +57,7 @@ Both `prospect-profile.json` (sales) and `audit-data.json` (audit) store CRM IDs
 ```
 1. search_leads(query: "{company_name}") → match by title containing company name
 2. If multiple matches: prefer the one linked to the matched contact_id
-3. If no match: create_lead(title: "{company_name} - Operational Audit", contact_id, value: 3000, stage: "New")
+3. If no match: ASK the user before creating — "No existing lead found for {company_name}. Create new lead?" Only call create_lead(title: "{company_name} - Operational Audit", contact_id, value: 3000, stage: "New") after explicit user approval.
 4. Store lead_id in crm block
 ```
 
@@ -163,4 +163,6 @@ CRM calls are **best-effort**. If any CRM MCP call fails:
 
 ## Data Flow Direction
 
-**One-way: local files → CRM.** The audit-data.json / prospect-profile.json remain the source of truth. CRM is a downstream visibility mirror. The only data flowing back from CRM is entity IDs (contact_id, lead_id, project_id, task_list_ids).
+**For leads:** The CRM is the source of truth. Skills 1-sales and 3-reengage read lead and contact data directly from the CRM via MCP tools. No local leads.json cache. Classification results and nurture send records are written back to the CRM as structured lead comments.
+
+**For audit data:** One-way: local files → CRM. The audit-data.json files remain the source of truth for audit engagements. CRM is a downstream visibility mirror for projects and tasks. The only data flowing back from CRM for audit work is entity IDs (contact_id, lead_id, project_id, task_list_ids).
