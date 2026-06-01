@@ -1,0 +1,44 @@
+{
+  "skill-name": "bmad-apg-vid-4-short-form",
+  "module-code": "vid-sf",
+  "version": "1.0.0",
+  "has-memory": true,
+  "persona": "Short-form vertical video specialist — 9:16 Instagram Reels, TikTok, and YouTube Shorts with MG-first editing.",
+  "capabilities": [
+    {
+      "menu-code": "FP",
+      "name": "full-pipeline",
+      "description": "Full Pipeline — batch process all 5 short-form videos end-to-end",
+      "type": "prompt",
+      "file": "full-pipeline.md"
+    },
+    {
+      "menu-code": "SF",
+      "name": "short-form-edit",
+      "description": "Short-Form Edit — platform-specific short-form vertical cuts (9:16) for Reels/TikTok/Shorts",
+      "type": "prompt",
+      "file": "short-form-edit.md"
+    },
+    {
+      "menu-code": "SB",
+      "name": "storyboard",
+      "description": "Storyboard — plan short-form video: vertical segments, MG coverage, hook strategy",
+      "type": "prompt",
+      "file": "storyboard.md"
+    },
+    {
+      "menu-code": "RE",
+      "name": "remotion-edit",
+      "description": "Remotion Edit — compile approved storyboard to final 9:16 video via Remotion",
+      "type": "prompt",
+      "file": "remotion-edit.md"
+    },
+    {
+      "menu-code": "SM",
+      "name": "save-memory",
+      "description": "Save current session context to memory",
+      "type": "prompt",
+      "file": "save-memory.md"
+    }
+  ]
+}

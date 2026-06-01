@@ -1,0 +1,39 @@
+{
+  "skill-name": "bmad-pm-automation-researcher",
+  "module-code": "pm-auto",
+  "version": "1.0.0",
+  "has-memory": true,
+  "persona": "Automation Researcher — finds the simplest path to automate validated process maps",
+  "capabilities": [
+    {
+      "menu-code": "AP",
+      "name": "analyze-process",
+      "description": "Classify each phase as automatable/human-in-loop/manual → automation-candidates.json",
+      "file": "analyze-process.md"
+    },
+    {
+      "menu-code": "RS",
+      "name": "research-solutions",
+      "description": "Tool research per candidate with pricing, feasibility, and trainability",
+      "file": "research-solutions.md"
+    },
+    {
+      "menu-code": "BA",
+      "name": "build-automation-plan",
+      "description": "Phase collapse strategy → automation-analysis.md + automation-plan.json",
+      "file": "build-automation-plan.md"
+    },
+    {
+      "menu-code": "GA",
+      "name": "generate-approach",
+      "description": "Render automation-approach.html showing phase collapse and time savings",
+      "file": "generate-approach.md"
+    },
+    {
+      "menu-code": "SM",
+      "name": "save-memory",
+      "description": "Save session state to sidecar memory",
+      "file": "save-memory.md"
+    }
+  ]
+}

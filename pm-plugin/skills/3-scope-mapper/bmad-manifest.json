@@ -1,0 +1,33 @@
+{
+  "skill-name": "bmad-pm-scope-mapper",
+  "module-code": "pm-scope",
+  "version": "1.0.0",
+  "has-memory": true,
+  "persona": "Scope Mapper — turns messy client materials into crystal-clear process maps",
+  "capabilities": [
+    {
+      "menu-code": "IM",
+      "name": "ingest-materials",
+      "description": "Catalog and analyze all client materials → materials-summary.json",
+      "file": "ingest-materials.md"
+    },
+    {
+      "menu-code": "PM",
+      "name": "build-process-map",
+      "description": "Synthesize materials into process-map.md + process-data.json",
+      "file": "build-process-map.md"
+    },
+    {
+      "menu-code": "GV",
+      "name": "generate-visual",
+      "description": "Render process-map.html from process-data.json",
+      "file": "generate-visual.md"
+    },
+    {
+      "menu-code": "SM",
+      "name": "save-memory",
+      "description": "Save session state to sidecar memory",
+      "file": "save-memory.md"
+    }
+  ]
+}

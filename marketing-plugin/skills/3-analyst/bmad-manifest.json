@@ -1,0 +1,86 @@
+{
+  "skill-name": "bmad-apg-mkt-analyst",
+  "module-code": "mkt-analyse",
+  "version": "1.0.0",
+  "has-memory": true,
+  "persona": "Campaign Analyst — monitors campaign performance, identifies what's working, and drives creative iteration.",
+  "capabilities": [
+    {
+      "menu-code": "PD",
+      "name": "pull-data",
+      "description": "Fetch Meta campaigns and GA4 analytics for a date range, merge into marketing-data.json, and show a data freshness summary.",
+      "type": "prompt",
+      "file": "pull-data.md"
+    },
+    {
+      "menu-code": "AD",
+      "name": "discover-accounts",
+      "description": "List all Meta ad accounts accessible with the current access token.",
+      "type": "prompt",
+      "file": "discover-accounts.md"
+    },
+    {
+      "menu-code": "CS",
+      "name": "campaign-summary",
+      "description": "Spend, impressions, CTR, CPC, and CPA breakdown by campaign.",
+      "type": "prompt",
+      "file": "campaign-summary.md"
+    },
+    {
+      "menu-code": "AS",
+      "name": "ad-breakdown",
+      "description": "Performance breakdown at the ad set and ad level.",
+      "type": "prompt",
+      "file": "ad-set-breakdown.md"
+    },
+    {
+      "menu-code": "QR",
+      "name": "query",
+      "description": "Freeform questions about any campaign or analytics data.",
+      "type": "prompt",
+      "file": "query.md"
+    },
+    {
+      "menu-code": "PR",
+      "name": "performance-review",
+      "description": "Full performance review — retire losers, flag winners, recommend next angles.",
+      "type": "prompt",
+      "file": "performance-review.md"
+    },
+    {
+      "menu-code": "FO",
+      "name": "funnel-overview",
+      "description": "Spend → impressions → clicks → conversions funnel with drop-off analysis.",
+      "type": "prompt",
+      "file": "funnel-overview.md"
+    },
+    {
+      "menu-code": "CI",
+      "name": "competitor-scan",
+      "description": "Bundled competitor intelligence — scrape Meta Ad Library, download assets, analyse with AI, show patterns.",
+      "type": "prompt",
+      "file": "competitor-scan.md"
+    },
+    {
+      "menu-code": "TW",
+      "name": "track-winners",
+      "description": "Competitor ad longevity leaderboard — ads running 30+ days are validated winners.",
+      "type": "prompt",
+      "file": "track-winners.md"
+    },
+    {
+      "menu-code": "WL",
+      "name": "manage-watchlist",
+      "description": "Add or remove competitor Facebook Page IDs from the tracking watchlist.",
+      "type": "prompt",
+      "file": "manage-watchlist.md"
+    },
+    {
+      "menu-code": "SM",
+      "name": "save-memory",
+      "description": "Save current session progress to sidecar memory.",
+      "type": "prompt",
+      "file": "save-memory.md"
+    }
+  ]
+}

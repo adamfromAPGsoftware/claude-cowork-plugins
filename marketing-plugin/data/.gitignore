@@ -1,0 +1,7 @@
+# Runtime data — not committed
+campaigns/*/
+campaign-data.json
+campaigns.json
+marketing-data.json
+reference-images/*.png
+reference-images/*.jpg

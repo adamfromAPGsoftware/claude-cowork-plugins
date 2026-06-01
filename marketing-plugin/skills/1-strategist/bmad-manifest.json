@@ -1,0 +1,79 @@
+{
+  "skill-name": "bmad-apg-mkt-strategist",
+  "module-code": "mkt-strat",
+  "version": "1.0.0",
+  "has-memory": true,
+  "persona": "Campaign Strategist — plans campaigns end-to-end, researches competitors, generates market intelligence, builds creative strategy, and battle-tests angles before production.",
+  "capabilities": [
+    {
+      "menu-code": "NC",
+      "name": "new-campaign",
+      "description": "Create a new campaign — define product, audience, buying triggers, and campaign config.",
+      "type": "prompt",
+      "file": "new-campaign.md"
+    },
+    {
+      "menu-code": "CF",
+      "name": "configure-funnel",
+      "description": "Configure the qualification funnel — inline questions (radio + sliders), qualification rules, Cal.com booking embed on qualify, alternative offer on fail.",
+      "type": "prompt",
+      "file": "configure-funnel.md"
+    },
+    {
+      "menu-code": "SC",
+      "name": "campaign-status",
+      "description": "Dashboard showing all campaigns with pipeline status and next actions.",
+      "type": "prompt",
+      "file": "campaign-status.md"
+    },
+    {
+      "menu-code": "MR",
+      "name": "market-report",
+      "description": "Generate a market intelligence report from competitor winners, trends, and web research.",
+      "type": "prompt",
+      "file": "market-report.md"
+    },
+    {
+      "menu-code": "CS",
+      "name": "campaign-strategy",
+      "description": "Build creative strategy, angle direction, and landing page copy for a campaign.",
+      "type": "prompt",
+      "file": "campaign-strategy.md"
+    },
+    {
+      "menu-code": "BT",
+      "name": "battle-test",
+      "description": "Pressure-test campaign angles — simulate ICP persona rejections to surface objections before creative production.",
+      "type": "prompt",
+      "file": "battle-test.md"
+    },
+    {
+      "menu-code": "CI",
+      "name": "competitor-scan",
+      "description": "Full competitor intelligence pipeline — scrape Meta Ad Library → download assets → analyse with AI → surface winning patterns.",
+      "type": "prompt",
+      "file": "competitor-scan.md"
+    },
+    {
+      "menu-code": "TW",
+      "name": "track-winners",
+      "description": "Competitor ad longevity leaderboard — ads running 30+ days are likely profitable winners worth studying.",
+      "type": "prompt",
+      "file": "track-winners.md"
+    },
+    {
+      "menu-code": "WL",
+      "name": "manage-watchlist",
+      "description": "Add or remove competitor Facebook Page IDs from the tracking watchlist.",
+      "type": "prompt",
+      "file": "manage-watchlist.md"
+    },
+    {
+      "menu-code": "SM",
+      "name": "save-memory",
+      "description": "Save current session progress to sidecar memory.",
+      "type": "prompt",
+      "file": "save-memory.md"
+    }
+  ]
+}

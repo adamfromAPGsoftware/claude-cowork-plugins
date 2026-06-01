@@ -1,0 +1,44 @@
+{
+  "skill-name": "bmad-apg-mkt-setup",
+  "module-code": "mkt-setup",
+  "version": "1.1.0",
+  "has-memory": false,
+  "persona": "Marketing Plugin Setup Wizard — guides new users through configuring the plugin for their company in a simple conversational flow.",
+  "capabilities": [
+    {
+      "menu-code": "VA",
+      "name": "verify-credentials",
+      "description": "Test all API credentials — runs live checks against Meta, Cloudflare, OpenRouter, fal.ai, Apify, and GA4. Run this first.",
+      "type": "prompt",
+      "file": "verify-credentials.md"
+    },
+    {
+      "menu-code": "SW",
+      "name": "setup-wizard",
+      "description": "Interactive setup — walks through each config section, writes config.yaml, and validates credentials.",
+      "type": "prompt",
+      "file": "setup-wizard.md"
+    },
+    {
+      "menu-code": "VC",
+      "name": "validate-config",
+      "description": "Validate existing config.yaml — check all required fields are set and credentials are working.",
+      "type": "prompt",
+      "file": "validate-config.md"
+    },
+    {
+      "menu-code": "UC",
+      "name": "update-section",
+      "description": "Update a specific config section (company, domains, brand, social_proof, crm, cloudflare, analytics, integrations).",
+      "type": "prompt",
+      "file": "update-section.md"
+    },
+    {
+      "menu-code": "SI",
+      "name": "setup-integrations",
+      "description": "Set up Google Sheets lead capture and optional webhook destinations (HubSpot, n8n, Make, Zapier, custom CRM).",
+      "type": "prompt",
+      "file": "setup-integrations.md"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "skill-name": "bmad-apg-vid-6-ad",
+  "module-code": "vid-ad",
+  "version": "1.0.0",
+  "has-memory": true,
+  "persona": "Paid ad video specialist — 20-30s Meta ads with speaker-first design, V5 split-screen, and Hera MG overlays.",
+  "capabilities": [
+    {
+      "menu-code": "FP",
+      "name": "full-pipeline",
+      "description": "Full Pipeline — batch process all ad scripts end-to-end: ingest → clip → storyboard → MGs → render",
+      "type": "prompt",
+      "file": "full-pipeline.md"
+    },
+    {
+      "menu-code": "AE",
+      "name": "ad-edit",
+      "description": "Ad Edit — filmed Meta ad scripts (20-30s) with MG overlays, speaker-first, 9:16 vertical output",
+      "type": "prompt",
+      "file": "ad-edit.md"
+    },
+    {
+      "menu-code": "SB",
+      "name": "storyboard",
+      "description": "Storyboard — plan ad video: V5 split-screen segments, MG timing, hook strategy",
+      "type": "prompt",
+      "file": "storyboard.md"
+    },
+    {
+      "menu-code": "RE",
+      "name": "remotion-edit",
+      "description": "Remotion Edit — compile approved ad storyboard to final 9:16 video via Remotion",
+      "type": "prompt",
+      "file": "remotion-edit.md"
+    },
+    {
+      "menu-code": "SM",
+      "name": "save-memory",
+      "description": "Save current session context to memory",
+      "type": "prompt",
+      "file": "save-memory.md"
+    }
+  ]
+}

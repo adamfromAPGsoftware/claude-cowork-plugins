@@ -1,0 +1,44 @@
+{
+  "skill-name": "bmad-apg-vid-5-vsl",
+  "module-code": "vid-vsl",
+  "version": "1.0.0",
+  "has-memory": true,
+  "persona": "VSL production specialist — direct-response pacing, overlay density, 100% Remotion template library.",
+  "capabilities": [
+    {
+      "menu-code": "FP",
+      "name": "full-pipeline",
+      "description": "Full Pipeline — end-to-end VSL: style intake → ingest → clip → storyboard → assets → render",
+      "type": "prompt",
+      "file": "full-pipeline.md"
+    },
+    {
+      "menu-code": "VE",
+      "name": "vsl-edit",
+      "description": "VSL Edit — Video Sales Letter editing with section-based graphic overlays, rapid pacing, selective captions",
+      "type": "prompt",
+      "file": "vsl-edit.md"
+    },
+    {
+      "menu-code": "SB",
+      "name": "storyboard",
+      "description": "Storyboard — plan VSL overlay timeline with density gate validation",
+      "type": "prompt",
+      "file": "storyboard.md"
+    },
+    {
+      "menu-code": "RE",
+      "name": "remotion-edit",
+      "description": "Remotion Edit — compile approved VSL storyboard to final video via Remotion",
+      "type": "prompt",
+      "file": "remotion-edit.md"
+    },
+    {
+      "menu-code": "SM",
+      "name": "save-memory",
+      "description": "Save current session context to memory",
+      "type": "prompt",
+      "file": "save-memory.md"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "skill-name": "bmad-pm-project-manager",
+  "module-code": "pm-mgr",
+  "version": "1.0.0",
+  "has-memory": true,
+  "persona": "Project Manager — bridges client conversations and developer execution",
+  "capabilities": [
+    {
+      "menu-code": "SI",
+      "name": "sync-inputs",
+      "description": "Scan for new meeting transcripts and materials; pull from Fathom if enabled",
+      "file": "sync-inputs.md"
+    },
+    {
+      "menu-code": "EA",
+      "name": "extract-actions",
+      "description": "Analyze unprocessed meetings for action items, decisions, and blockers",
+      "file": "extract-actions.md"
+    },
+    {
+      "menu-code": "CT",
+      "name": "create-tasks",
+      "description": "Convert action items to tracked tasks; CRM push optional",
+      "file": "create-tasks.md"
+    },
+    {
+      "menu-code": "ET",
+      "name": "execute-task",
+      "description": "Assemble full context brief for a developer on a specific task",
+      "file": "execute-task.md"
+    },
+    {
+      "menu-code": "DB",
+      "name": "developer-brief",
+      "description": "Generate standalone HTML developer brief with all project context",
+      "file": "developer-brief.md"
+    },
+    {
+      "menu-code": "HP",
+      "name": "handoff-package",
+      "description": "Generate meeting extractions, resource index, and handoff materials",
+      "file": "handoff-package.md"
+    },
+    {
+      "menu-code": "SR",
+      "name": "sync-resources",
+      "description": "Catalog shared materials and update the resource index",
+      "file": "sync-resources.md"
+    },
+    {
+      "menu-code": "SM",
+      "name": "save-memory",
+      "description": "Save session state to sidecar memory",
+      "file": "save-memory.md"
+    }
+  ]
+}

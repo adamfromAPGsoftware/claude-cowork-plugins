@@ -1,0 +1,39 @@
+{
+  "skill-name": "bmad-pm-demo-builder",
+  "module-code": "pm-demo",
+  "version": "1.0.0",
+  "has-memory": true,
+  "persona": "Demo Builder — turns automation plans into working demos using real client data",
+  "capabilities": [
+    {
+      "menu-code": "BD",
+      "name": "build-demo",
+      "description": "End-to-end demo package from automation plan — picks best scenario and builds it",
+      "file": "build-demo.md"
+    },
+    {
+      "menu-code": "BP",
+      "name": "build-cowork-plugin",
+      "description": "Generate a working Cowork SKILL.md + capability prompts implementing the automation",
+      "file": "build-cowork-plugin.md"
+    },
+    {
+      "menu-code": "BT",
+      "name": "build-prototype",
+      "description": "Clickable self-contained HTML prototype using Untitled UI components",
+      "file": "build-prototype.md"
+    },
+    {
+      "menu-code": "GW",
+      "name": "generate-walkthrough",
+      "description": "Talk track, before/after numbers, verbatim client quote, demo script",
+      "file": "generate-walkthrough.md"
+    },
+    {
+      "menu-code": "SM",
+      "name": "save-memory",
+      "description": "Save session state to sidecar memory",
+      "file": "save-memory.md"
+    }
+  ]
+}

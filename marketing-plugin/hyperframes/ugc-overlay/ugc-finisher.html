@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <!-- Hyperframes composition metadata -->
+  <meta name="hf:width"  content="1080" />
+  <meta name="hf:height" content="1920" />
+  <meta name="hf:fps"    content="30" />
+  <!-- Duration injected at render time via --duration flag or totalDurationFrames prop -->
+
+  <title>UGC Finisher — Captions + Black End Card</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #000;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* ── Background video ──────────────────────────────────── */
+    #bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ── Caption pills (Instagram-style) ──────────────────── */
+    .caption-pill {
+      position: absolute;
+      bottom: 280px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.72);
+      color: #ffffff;
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      padding: 18px 36px;
+      border-radius: 20px;
+      white-space: nowrap;
+      text-align: center;
+
+      /* Visible only during its window — set via data-start-ms / data-end-ms */
+      opacity: 0;
+      transition: opacity 80ms ease;
+    }
+
+    .caption-pill.active { opacity: 1; }
+
+    /* ── End card overlay ──────────────────────────────────── */
+    #end-overlay {
+      position: absolute;
+      inset: 0;
+      background: #000000;
+      opacity: 0;
+      /* Fade in over ~333ms when the overlay window starts */
+    }
+
+    /* ── Logo ──────────────────────────────────────────────── */
+    #logo {
+      position: absolute;
+      top: 640px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.7);
+      width: 480px;
+      opacity: 0;
+      /* Spring animation: scale 0.7→1 + fade in */
+    }
+
+    /* ── Accent divider ────────────────────────────────────── */
+    #accent-line {
+      position: absolute;
+      top: 860px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 160px;
+      height: 4px;
+      background: var(--highlight-color, #7DFF00);
+      opacity: 0;
+      border-radius: 2px;
+    }
+
+    /* ── CTA pill ──────────────────────────────────────────── */
+    #cta-pill {
+      position: absolute;
+      bottom: 320px;
+      left: 50%;
+      transform: translateX(-50%) translateY(60px);
+      background: var(--accent-color, #3B82F6);
+      color: #ffffff;
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      padding: 28px 64px;
+      border-radius: 60px;
+      white-space: nowrap;
+      text-align: center;
+      opacity: 0;
+      /* Slide up into position */
+    }
+  </style>
+</head>
+<body>
+  <!-- Background video — src and timing injected by render script -->
+  <video id="bg-video" muted playsinline data-hf-media>
+    <source src="ugc-raw.mp4" type="video/mp4" />
+  </video>
+
+  <!-- Caption pills — rendered by render-overlay.js from caption-pages.json -->
+  <!-- <hf:captions> block is replaced by individual .caption-pill divs at render time -->
+
+  <!-- End card overlay elements (all hidden until overlayStartMs) -->
+  <div id="end-overlay" data-hf-layer data-hf-start="{{overlayStartMs}}" data-hf-fadein="333"></div>
+
+  <img
+    id="logo"
+    src="logo-light.png"
+    data-hf-layer
+    data-hf-start="{{logoStartMs}}"
+    data-hf-animation="spring-in"
+    data-hf-spring-from="0.7"
+  />
+
+  <div
+    id="accent-line"
+    data-hf-layer
+    data-hf-start="{{accentStartMs}}"
+    data-hf-fadein="200"
+    style="--highlight-color: {{highlightColor}}"
+  ></div>
+
+  <div
+    id="cta-pill"
+    data-hf-layer
+    data-hf-start="{{ctaStartMs}}"
+    data-hf-animation="slide-up"
+    data-hf-slide-distance="60"
+    style="--accent-color: {{accentColor}}"
+  >{{ctaText}}</div>
+
+  <!--
+    Render command (from campaign directory):
+
+      npx hyperframes render hyperframes/ugc-overlay/ugc-finisher.html \
+        --props {angle_dir}/finisher-props.json \
+        --output {angle_dir}/ugc-final.mp4 \
+        --video {angle_dir}/ugc-raw.mp4 \
+        --logo data/reference-images/apg-logo-light.png \
+        --codec h264 --crf 15
+
+    finisher-props.json schema:
+    {
+      "videoSrc": "ugc-raw.mp4",
+      "logoSrc":  "logo-light.png",
+      "ctaText":  "Book a Free Audit",
+      "totalDurationFrames": 240,
+      "overlayStartMs":  6500,
+      "logoStartMs":     6600,
+      "accentStartMs":   6800,
+      "ctaStartMs":      7000,
+      "accentColor":    "#3B82F6",
+      "highlightColor": "#7DFF00",
+      "captionPages": [
+        { "text": "A full Meta campaign",     "startMs": 300,  "endMs": 1900 },
+        { "text": "landing page ad creatives","startMs": 2000, "endMs": 3500 }
+      ]
+    }
+  -->
+</body>
+</html>

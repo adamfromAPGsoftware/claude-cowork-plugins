@@ -1,0 +1,33 @@
+{
+  "skill-name": "bmad-pm-setup",
+  "module-code": "pm-setup",
+  "version": "1.0.0",
+  "has-memory": false,
+  "persona": "PM Plugin setup wizard — configures the plugin for any business",
+  "capabilities": [
+    {
+      "menu-code": "SW",
+      "name": "setup-wizard",
+      "description": "Full interactive setup — walks through 5 sections and writes config.yaml",
+      "file": "setup-wizard.md"
+    },
+    {
+      "menu-code": "NC",
+      "name": "new-client",
+      "description": "Create a new client folder with client.json, meetings/, and materials/",
+      "file": "new-client.md"
+    },
+    {
+      "menu-code": "VC",
+      "name": "validate-config",
+      "description": "Health check — flags required fields that haven't been set",
+      "file": "validate-config.md"
+    },
+    {
+      "menu-code": "UC",
+      "name": "update-section",
+      "description": "Update a single config section without re-running the full wizard",
+      "file": "update-section.md"
+    }
+  ]
+}

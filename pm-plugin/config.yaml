@@ -1,0 +1,57 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# PM Plugin — Business Configuration
+# Run /pm:setup to configure this file interactively.
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ─── Section 1: Company Identity ──────────────────────────────────────────────
+company:
+  name: "{YOUR_COMPANY}"            # Display name in emails and deliverables
+  legal_name: "{YOUR_COMPANY} Pty Ltd"  # For contracts and proposals
+  website: "https://{YOUR_DOMAIN}"
+  email: "{YOUR_EMAIL}"
+  logo_url: ""                      # URL or relative path to your logo
+  address: ""                       # Optional — appears in proposal footers
+  tax_id: ""                        # ABN / EIN / VAT — optional
+
+# ─── Section 2: Consultant Profile ────────────────────────────────────────────
+consultant:
+  name: "{YOUR_FIRST_NAME}"
+  title: "Founder, {YOUR_COMPANY}"
+
+# ─── Section 3: Brand (for deliverables) ──────────────────────────────────────
+brand:
+  colors:
+    primary: "#1B2A4A"             # Dark background / headers
+    accent: "#3B82F6"              # Primary action color
+    highlight: "#7DFF00"           # Accent / highlight color
+    bg: "#0F1923"                  # Page background
+    surface: "#162231"             # Card / section background
+  tone: "professional and direct"  # Tone used in generated copy
+
+# ─── Section 4: Pricing & Tax Defaults ────────────────────────────────────────
+pricing:
+  currency: "AUD"
+  currency_symbol: "$"
+  tax_label: "GST"                 # GST / VAT / Sales Tax / Tax — shown in proposals
+  tax_percentage: 10               # e.g. 10 for 10% GST, 20 for 20% VAT, 0 to disable
+  default_deposit_percentage: 50   # Deposit % of total — collected upfront
+  rd_offset_percentage: 0          # R&D Tax Incentive offset % — set 0 to hide from proposals
+  default_hourly_rate: 150         # Fallback rate used in ROI calculations
+
+# ─── Section 5: Integrations (all optional) ───────────────────────────────────
+integrations:
+  crm:
+    enabled: false
+    # If enabled, ensure your CRM MCP server is configured at the OS/harness level
+    # The CRM must support: create_invoice, create_task, list_tasks, update_task
+    mcp_server_name: ""            # Name of your CRM MCP server (e.g. "your-crm")
+
+  fathom:
+    enabled: false
+    # If enabled, set FATHOM_API_KEY in your .env file
+    # When disabled, drop transcript files manually into data/clients/{slug}/meetings/
+
+  meeting_transcript_source: "manual"
+  # Options: "fathom" | "manual"
+  # "fathom"  — Agent 2 pulls transcripts from the Fathom API automatically
+  # "manual"  — Drop .txt or .md transcript files into data/clients/{slug}/meetings/{date-title}/

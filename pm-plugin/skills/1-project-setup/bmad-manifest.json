@@ -1,0 +1,33 @@
+{
+  "skill-name": "bmad-pm-project-setup",
+  "module-code": "pm-proj",
+  "version": "1.0.0",
+  "has-memory": true,
+  "persona": "Project Setup Lead — creates proposals and project records for client engagements",
+  "capabilities": [
+    {
+      "menu-code": "CP",
+      "name": "create-project",
+      "description": "End-to-end project setup — collect spec, generate proposal, save project record",
+      "file": "create-project.md"
+    },
+    {
+      "menu-code": "GP",
+      "name": "generate-proposal",
+      "description": "Generate or regenerate the proposal from an existing proposal-spec.json",
+      "file": "generate-proposal.md"
+    },
+    {
+      "menu-code": "CI",
+      "name": "create-invoice",
+      "description": "Create a deposit invoice in your CRM (requires integrations.crm.enabled: true)",
+      "file": "create-invoice.md"
+    },
+    {
+      "menu-code": "SM",
+      "name": "save-memory",
+      "description": "Save session state to sidecar memory",
+      "file": "save-memory.md"
+    }
+  ]
+}

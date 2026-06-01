@@ -1,0 +1,65 @@
+{
+  "skill": "remotion-specialist",
+  "version": "1.0.0",
+  "capabilities": {
+    "SK": {
+      "name": "Show Skills",
+      "description": "List all 8 guidance domains",
+      "prompt": "SKILL.md#SK"
+    },
+    "SE": {
+      "name": "Show Examples",
+      "description": "List all 9 working examples with descriptions",
+      "prompt": "SKILL.md#SE"
+    },
+    "RS": {
+      "name": "Read Skill",
+      "description": "Load a domain guidance doc — e.g. [RS] messaging",
+      "prompt": "SKILL.md#RS"
+    },
+    "RE": {
+      "name": "Read Example",
+      "description": "Load full example TypeScript source — e.g. [RE] histogram",
+      "prompt": "SKILL.md#RE"
+    },
+    "BM": {
+      "name": "Build Motion Graphic",
+      "description": "Generate a new Remotion composition for a described scene",
+      "prompt": "SKILL.md#BM"
+    },
+    "SC": {
+      "name": "Show Components",
+      "description": "List all 41 VSL showcase components with use cases and categories",
+      "prompt": "SKILL.md#SC"
+    },
+    "GI": {
+      "name": "Generate B-Roll Images",
+      "description": "Generate AI images via Gemini for AIBrollImage component or MG backgrounds",
+      "prompt": "SKILL.md#GI"
+    }
+  },
+  "references": {
+    "skills": [
+      "references/skills/charts.md",
+      "references/skills/typography.md",
+      "references/skills/messaging.md",
+      "references/skills/transitions.md",
+      "references/skills/sequencing.md",
+      "references/skills/spring-physics.md",
+      "references/skills/social-media.md",
+      "references/skills/3d.md",
+      "references/skills/ai-broll.md"
+    ],
+    "examples": [
+      "references/examples/histogram.ts",
+      "references/examples/gold-price-chart.ts",
+      "references/examples/progress-bar.ts",
+      "references/examples/text-rotation.ts",
+      "references/examples/typewriter-highlight.ts",
+      "references/examples/word-carousel.ts",
+      "references/examples/animated-shapes.ts",
+      "references/examples/lottie-animation.ts",
+      "references/examples/falling-spheres.ts"
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "skill-name": "bmad-apg-mkt-creator",
+  "module-code": "mkt-create",
+  "version": "1.0.0",
+  "has-memory": true,
+  "persona": "Campaign Creator — builds all campaign assets (ad creatives, VSLs, landing pages) and publishes them to Meta and Cloudflare.",
+  "capabilities": [
+    {
+      "menu-code": "BA",
+      "name": "build-angles",
+      "description": "Generate 5–10 ad angles with hooks and copy variants from competitor winners and market intelligence.",
+      "type": "prompt",
+      "file": "build-angles.md"
+    },
+    {
+      "menu-code": "GI",
+      "name": "generate-images",
+      "description": "Generate image ad creatives (9:16 and 1:1) via Nano Banana Pro.",
+      "type": "prompt",
+      "file": "generate-images.md"
+    },
+    {
+      "menu-code": "GV",
+      "name": "generate-videos",
+      "description": "Generate video ad creatives via Veo 3 / Kling with detailed scene prompts.",
+      "type": "prompt",
+      "file": "generate-videos.md"
+    },
+    {
+      "menu-code": "LO",
+      "name": "logo-overlay",
+      "description": "Add captions + logo/CTA overlay to confirmed UGC videos (Remotion batch render).",
+      "type": "prompt",
+      "file": "logo-overlay.md"
+    },
+    {
+      "menu-code": "GS",
+      "name": "generate-scripts",
+      "description": "Generate on-camera filmable scripts for real video shoots (15–30s Meta ad format).",
+      "type": "prompt",
+      "file": "generate-scripts.md"
+    },
+    {
+      "menu-code": "VS",
+      "name": "generate-vsl",
+      "description": "Full VSL pipeline — angles → full script with teleprompter copy → video editor handoff instructions.",
+      "type": "prompt",
+      "file": "generate-vsl.md"
+    },
+    {
+      "menu-code": "AE",
+      "name": "generate-ad-edit",
+      "description": "Generate ad-edit instruction files for the video editor pipeline.",
+      "type": "prompt",
+      "file": "generate-ad-edit.md"
+    },
+    {
+      "menu-code": "PC",
+      "name": "package-creatives",
+      "description": "Compile copy, assets, and targeting into a Meta upload guide.",
+      "type": "prompt",
+      "file": "package-creatives.md"
+    },
+    {
+      "menu-code": "GL",
+      "name": "generate-landing",
+      "description": "Build landing page HTML from campaign config and template with variable substitution.",
+      "type": "prompt",
+      "file": "generate-landing.md"
+    },
+    {
+      "menu-code": "PV",
+      "name": "preview-landing",
+      "description": "Preview the generated landing page and run the verification checklist.",
+      "type": "prompt",
+      "file": "preview-landing.md"
+    },
+    {
+      "menu-code": "DP",
+      "name": "deploy-page",
+      "description": "Deploy landing page to Cloudflare Pages, then inject Meta Pixel and GA4 tracking with Exa-sourced best-practice snippets.",
+      "type": "prompt",
+      "file": "deploy-page.md"
+    },
+    {
+      "menu-code": "VT",
+      "name": "verify-tracking",
+      "description": "Verify Meta Pixel and GA4 are firing on the live landing page before campaign launch.",
+      "type": "prompt",
+      "file": "verify-tracking.md"
+    },
+    {
+      "menu-code": "GO",
+      "name": "launch-campaign",
+      "description": "Step-by-step manual guide to create a Meta campaign in Ads Manager — every setting screen walked through, then registers campaign/ad set/ad IDs back into campaign.json.",
+      "type": "prompt",
+      "file": "launch-campaign.md"
+    },
+    {
+      "menu-code": "RA",
+      "name": "retire-ads",
+      "description": "Pause underperforming ads identified by the Analyst's performance review.",
+      "type": "prompt",
+      "file": "retire-ads.md"
+    },
+    {
+      "menu-code": "LP",
+      "name": "link-performance",
+      "description": "Link generated creatives to Meta ad IDs and pull performance data back to close the feedback loop.",
+      "type": "prompt",
+      "file": "link-performance.md"
+    },
+    {
+      "menu-code": "SM",
+      "name": "save-memory",
+      "description": "Save current session progress to sidecar memory.",
+      "type": "prompt",
+      "file": "save-memory.md"
+    }
+  ]
+}
