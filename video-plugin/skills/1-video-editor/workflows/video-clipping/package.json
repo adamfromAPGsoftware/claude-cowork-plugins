@@ -2,6 +2,6 @@
   "name": "video-clipping",
   "type": "module",
   "dependencies": {
-    "tsx": "^4.0.0"
+    "tsx": "^4.22.4"
   }
 }
